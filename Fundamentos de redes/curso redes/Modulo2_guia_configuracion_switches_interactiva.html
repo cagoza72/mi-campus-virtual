@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 2: Configuración Básica de Switches - Guía Interactiva</title>
+  <title>Módulo 2: Configuración Básica de Switches y Terminales - Guía Interactiva</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
     body { font-family: 'Inter', sans-serif; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
   </style>
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
@@ -17,16 +18,19 @@
   <header class="bg-slate-800 border-b border-slate-700 sticky top-0 z-50 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
       <div class="flex items-center gap-3">
+        <a href="index.html" class="p-2 bg-slate-700/60 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg border border-slate-600 transition-colors" title="Volver al índice del curso">
+          <i class="ph ph-arrow-left text-lg"></i>
+        </a>
         <div class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg border border-emerald-500/20">
           <i class="ph ph-terminal text-2xl"></i>
         </div>
         <div>
-          <h1 class="text-xl font-bold text-white">Módulo 2: Configuración Básica de Switches y Terminales</h1>
-          <p class="text-xs text-slate-400">Fundamentos de Redes • Cisco IOS CLI</p>
+          <h1 class="text-lg md:text-xl font-bold text-white">Módulo 2: Configuración Básica de Switches y Terminales</h1>
+          <p class="text-xs text-slate-400">Fundamentos de Redes (CCNA 1) • Cisco IOS CLI</p>
         </div>
       </div>
       <span class="px-3 py-1 bg-emerald-950 text-emerald-300 border border-emerald-800 rounded-full text-xs font-semibold">
-        CCNA - Módulo 2
+        CCNA - Módulo 2 (2.0 – 2.8)
       </span>
     </div>
   </header>
@@ -37,92 +41,759 @@
     <!-- Sidebar -->
     <aside class="lg:col-span-1 space-y-2">
       <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 sticky top-24">
-        <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">Contenido</h2>
-        <nav class="space-y-1 text-sm">
-          <a href="#modos" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">2.2 Modos de Comando IOS</a>
-          <a href="#config" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">2.4 Configuración y Seguridad</a>
-          <a href="#cli-sim" class="block px-3 py-2 rounded-lg text-emerald-400 font-medium hover:bg-slate-700 transition-colors">Simulador CLI Switch</a>
-          <a href="#evaluacion" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">Autoevaluación</a>
+        <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">Contenido del Módulo</h2>
+        <nav class="space-y-1 text-xs md:text-sm">
+          <a href="#intro" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">2.0 Introducción</a>
+          <a href="#acceso" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">2.1 Acceso a Cisco IOS</a>
+          <a href="#modos" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">2.2 Navegación IOS</a>
+          <a href="#estructura" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">2.3 Estructura de Comandos</a>
+          <a href="#config" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">2.4 Configuración Básica</a>
+          <a href="#guardar" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">2.5 Guardar Configuraciones</a>
+          <a href="#puertos" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">2.6 Puertos y Direcciones</a>
+          <a href="#ip-config" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">2.7 Direccionamiento IP y SVI</a>
+          <a href="#conectividad" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">2.8 Verificar Conectividad</a>
+          <div class="pt-2 mt-2 border-t border-slate-700 space-y-1">
+            <a href="#cli-sim" class="block px-3 py-2 rounded-lg text-emerald-400 font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 transition-colors">
+              <i class="ph ph-terminal-window mr-1"></i> Simulador CLI Guiado
+            </a>
+            <a href="#evaluacion" class="block px-3 py-2 rounded-lg text-cyan-400 font-semibold hover:bg-slate-700 transition-colors">
+              <i class="ph ph-check-square-offset mr-1"></i> Autoevaluación (6 Preguntas)
+            </a>
+          </div>
         </nav>
       </div>
     </aside>
 
     <!-- Content -->
-    <div class="lg:col-span-3 space-y-12">
+    <div class="lg:col-span-3 space-y-10">
 
-      <!-- Section 2.2 -->
+      <!-- 2.0 Introducción -->
+      <section id="intro" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-4">
+        <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
+          <i class="ph ph-compass text-2xl text-emerald-400"></i>
+          <h2 class="text-2xl font-bold text-white">2.0 Introducción</h2>
+        </div>
+        <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+          Todo dispositivo final (computadoras, teléfonos IP, impresoras) y dispositivo intermedio (switches, routers) requiere un <strong class="text-white">Sistema Operativo</strong> para funcionar. En los equipos de red Cisco se utiliza <strong class="text-emerald-400">Cisco IOS (Internetwork Operating System)</strong>, el cual permite configurar interfaces, aplicar políticas de seguridad y verificar el tráfico de la red mediante una interfaz de línea de comandos (CLI).
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-xs">
+          <div class="p-4 bg-slate-900/80 rounded-xl border border-slate-700/80">
+            <span class="text-emerald-400 font-bold block mb-1">Objetivo 1: Navegación</span>
+            <p class="text-slate-400">Dominar los modos jerárquicos de Cisco IOS y su estructura sintáctica.</p>
+          </div>
+          <div class="p-4 bg-slate-900/80 rounded-xl border border-slate-700/80">
+            <span class="text-emerald-400 font-bold block mb-1">Objetivo 2: Seguridad y Respaldo</span>
+            <p class="text-slate-400">Asignar nombres, contraseñas cifradas, mensajes de aviso y respaldo en NVRAM.</p>
+          </div>
+          <div class="p-4 bg-slate-900/80 rounded-xl border border-slate-700/80">
+            <span class="text-emerald-400 font-bold block mb-1">Objetivo 3: Conectividad IP</span>
+            <p class="text-slate-400">Configurar direccionamiento IPv4 en terminales y en la interfaz virtual (SVI) del switch.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.1 Acceso a Cisco IOS -->
+      <section id="acceso" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
+          <i class="ph ph-plugs-connected text-2xl text-emerald-400"></i>
+          <h2 class="text-2xl font-bold text-white">2.1 Acceso a Cisco IOS</h2>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Para administrar un switch o router Cisco existen tres métodos principales de acceso a la CLI, acompañados de programas de emulación de terminal como <strong class="text-white">PuTTY</strong>, <strong class="text-white">Tera Term</strong> o <strong class="text-white">SecureCRT</strong>:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-emerald-400 text-sm">Consola (Console)</span>
+              <span class="px-2 py-0.5 bg-emerald-950 text-emerald-300 rounded text-[10px]">Físico / Fuera de banda</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">Puerto de administración física (RJ-45 o mini-USB) usado para la configuración inicial cuando el equipo aún no tiene dirección IP.</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-cyan-400 text-sm">SSH (Secure Shell)</span>
+              <span class="px-2 py-0.5 bg-cyan-950 text-cyan-300 rounded text-[10px]">Remoto Cifrado</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">Método recomendado para acceso remoto a través de la red (puerto TCP 22). Cifra tanto las credenciales como los comandos enviados.</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-amber-400 text-sm">Telnet / AUX</span>
+              <span class="px-2 py-0.5 bg-amber-950 text-amber-300 rounded text-[10px]">Texto Plano / Legado</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">Telnet (TCP 23) transmite datos sin cifrar y es inseguro. El puerto AUX permite conexión telefónica antigua mediante módem.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.2 Navegación IOS -->
       <section id="modos" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
         <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
           <i class="ph ph-tree-structure text-2xl text-emerald-400"></i>
           <h2 class="text-2xl font-bold text-white">2.2 Navegación entre Modos de IOS</h2>
         </div>
-        <p class="text-slate-300 leading-relaxed">
-          La CLI de Cisco se organiza en jerarquías estrictas. Para cambiar de un modo a otro se utilizan comandos específicos de transición:
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Cisco IOS organiza sus comandos en una estructura jerárquica de seguridad. El indicador (<strong class="text-white">prompt</strong>) cambia automáticamente para señalar en qué modo se encuentra el administrador:
         </p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
           <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-2">
-            <span class="text-slate-400 block font-bold">1. Usuario</span>
-            <span class="text-emerald-400">Switch></span>
-            <p class="text-slate-400 font-sans">Monitoreo básico. Comando: <code class="text-white">enable</code></p>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-300 font-bold font-sans">1. Modo EXEC de Usuario</span>
+              <span class="text-emerald-400 font-bold">Switch></span>
+            </div>
+            <p class="text-slate-400 font-sans">Acceso limitado a comandos básicos de consulta. Para escalar al siguiente nivel se escribe: <code class="text-white">enable</code></p>
           </div>
           <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-2">
-            <span class="text-slate-400 block font-bold">2. Privilegiado</span>
-            <span class="text-emerald-400">Switch#</span>
-            <p class="text-slate-400 font-sans">Diagnósticos y copias. Comando: <code class="text-white">configure terminal</code></p>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-300 font-bold font-sans">2. Modo EXEC Privilegiado</span>
+              <span class="text-emerald-400 font-bold">Switch#</span>
+            </div>
+            <p class="text-slate-400 font-sans">Permite diagnósticos (<code class="text-cyan-300">show</code>), reinicios y respaldo. Para entrar a configuración global: <code class="text-white">configure terminal</code></p>
           </div>
           <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-2">
-            <span class="text-slate-400 block font-bold">3. Global</span>
-            <span class="text-emerald-400">Switch(config)#</span>
-            <p class="text-slate-400 font-sans">Ajustes generales del equipo.</p>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-300 font-bold font-sans">3. Configuración Global</span>
+              <span class="text-emerald-400 font-bold">Switch(config)#</span>
+            </div>
+            <p class="text-slate-400 font-sans">Afecta a todo el dispositivo (<code class="text-cyan-300">hostname</code>, contraseñas, banners). Permite entrar a submodos específicos.</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-slate-300 font-bold font-sans">4. Submodos (Línea / Interfaz)</span>
+              <span class="text-emerald-400 font-bold">Switch(config-if)#</span>
+            </div>
+            <p class="text-slate-400 font-sans">Configura puertos o líneas específicas (<code class="text-cyan-300">line con 0</code>, <code class="text-cyan-300">interface vlan 1</code>). Retrocede con <code class="text-white">exit</code> o vuelve directo a <code class="text-white">#</code> con <code class="text-white">end</code>.</p>
           </div>
         </div>
       </section>
 
-      <!-- Section 2.4 & 2.5 -->
+      <!-- 2.3 La estructura de los comandos -->
+      <section id="estructura" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
+          <i class="ph ph-code-block text-2xl text-emerald-400"></i>
+          <h2 class="text-2xl font-bold text-white">2.3 La Estructura de los Comandos</h2>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Un comando de Cisco IOS sigue una sintaxis precisa compuesta por el <strong class="text-white">Indicador</strong>, el <strong class="text-emerald-400">Comando</strong>, una <strong class="text-cyan-400">Palabra clave</strong> (definida por el sistema) y un <strong class="text-amber-400">Argumento</strong> (valor definido por el usuario):
+        </p>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs md:text-sm flex flex-wrap items-center gap-2">
+          <span class="text-slate-400">Switch&gt;</span>
+          <span class="px-2 py-1 bg-emerald-500/20 text-emerald-300 rounded">ping</span>
+          <span class="px-2 py-1 bg-cyan-500/20 text-cyan-300 rounded">ip</span>
+          <span class="px-2 py-1 bg-amber-500/20 text-amber-300 rounded">192.168.10.1</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700">
+            <span class="font-bold text-emerald-400 block mb-1">Ayuda Contextual (?)</span>
+            <p class="text-slate-300">Escribir <code class="text-white">?</code> muestra todos los comandos disponibles en el modo actual, o bien los parámetros restantes si se escribe después de un espacio.</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700">
+            <span class="font-bold text-cyan-400 block mb-1">Atajos y Autocompletado</span>
+            <p class="text-slate-300">La tecla <code class="text-white">Tab</code> completa un comando único. IOS acepta abreviaturas válidas como <code class="text-white">conf t</code> o <code class="text-white">sh ip int br</code>.</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700">
+            <span class="font-bold text-amber-400 block mb-1">Mensajes de Error</span>
+            <p class="text-slate-300"><code class="text-rose-300">% Incomplete command</code> indica que faltan parámetros; el símbolo <code class="text-rose-300">^</code> señala exactamente dónde ocurrió un error de sintaxis.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.4 Configuración básica de dispositivos -->
       <section id="config" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
         <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
           <i class="ph ph-shield-check text-2xl text-emerald-400"></i>
-          <h2 class="text-2xl font-bold text-white">2.4 y 2.5 Configuración y Resguardo</h2>
+          <h2 class="text-2xl font-bold text-white">2.4 Configuración Básica de Dispositivos</h2>
         </div>
-        <p class="text-slate-300 leading-relaxed">
-          Para proteger el switch y asegurar que la configuración resida permanentemente en la memoria NVRAM, es indispensable respaldar la configuración activa:
+        <p class="text-slate-300 text-sm leading-relaxed">
+          La configuración inicial recomendada en todo switch o router Cisco incluye darle un nombre identificable, proteger el acceso físico y remoto con contraseñas cifradas, y desplegar un aviso legal (<strong class="text-white">Banner MOTD</strong>):
         </p>
-        <div class="bg-slate-950 p-4 rounded-xl font-mono text-xs text-slate-200 border border-slate-800 space-y-1">
-          <p>Switch# <span class="text-cyan-300">copy running-config startup-config</span></p>
-          <p class="text-emerald-400">[OK]</p>
+        <div class="bg-slate-950 p-4 rounded-xl font-mono text-xs text-slate-200 border border-slate-800 space-y-1.5 overflow-x-auto">
+          <p class="text-slate-500">! 1. Asignar nombre al dispositivo</p>
+          <p>Switch(config)# <span class="text-emerald-400">hostname S1</span></p>
+          <p class="text-slate-500 pt-1">! 2. Proteger acceso a modo EXEC privilegiado (cifrado MD5/SHA)</p>
+          <p>S1(config)# <span class="text-emerald-400">enable secret class</span></p>
+          <p class="text-slate-500 pt-1">! 3. Proteger acceso físico por puerto de consola</p>
+          <p>S1(config)# <span class="text-emerald-400">line console 0</span></p>
+          <p>S1(config-line)# <span class="text-emerald-400">password cisco</span></p>
+          <p>S1(config-line)# <span class="text-emerald-400">login</span></p>
+          <p>S1(config-line)# <span class="text-emerald-400">exit</span></p>
+          <p class="text-slate-500 pt-1">! 4. Proteger líneas virtuales VTY (SSH / Telnet)</p>
+          <p>S1(config)# <span class="text-emerald-400">line vty 0 15</span></p>
+          <p>S1(config-line)# <span class="text-emerald-400">password cisco</span></p>
+          <p>S1(config-line)# <span class="text-emerald-400">login</span></p>
+          <p>S1(config-line)# <span class="text-emerald-400">exit</span></p>
+          <p class="text-slate-500 pt-1">! 5. Cifrar todas las contraseñas en texto plano y crear banner legal</p>
+          <p>S1(config)# <span class="text-emerald-400">service password-encryption</span></p>
+          <p>S1(config)# <span class="text-emerald-400">banner motd # Acceso autorizado unicamente #</span></p>
         </div>
       </section>
 
-      <!-- CLI Simulator -->
-      <section id="cli-sim" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
+      <!-- 2.5 Guardar las configuraciones -->
+      <section id="guardar" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
         <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
-          <i class="ph ph-code text-2xl text-emerald-400"></i>
-          <h2 class="text-2xl font-bold text-white">Simulador Interactivo CLI (Switch)</h2>
+          <i class="ph ph-floppy-disk text-2xl text-emerald-400"></i>
+          <h2 class="text-2xl font-bold text-white">2.5 Guardar las Configuraciones</h2>
         </div>
-        <p class="text-xs text-slate-300">
-          Prueba comandos de switch. Sugerencias: <code class="text-emerald-400">enable</code>, <code class="text-emerald-400">configure terminal</code>, <code class="text-emerald-400">hostname S1</code>, <code class="text-emerald-400">copy running-config startup-config</code>.
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Cisco IOS distingue dos archivos de configuración principales alojados en memorias distintas:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
+            <span class="font-bold text-amber-400 text-sm">running-config (Memoria RAM)</span>
+            <p class="text-slate-300">Es volátil: contiene los cambios actuales en ejecución, pero se pierde por completo si el equipo se apaga o reinicia.</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
+            <span class="font-bold text-emerald-400 text-sm">startup-config (Memoria NVRAM)</span>
+            <p class="text-slate-300">Es no volátil: conserva la configuración guardada al reiniciar el switch. Se inspecciona con <code class="text-white">show startup-config</code>.</p>
+          </div>
+        </div>
+        <div class="bg-slate-950 p-4 rounded-xl font-mono text-xs text-slate-200 border border-slate-800 space-y-1.5">
+          <p class="text-slate-500">! Respaldar cambios activos hacia NVRAM:</p>
+          <p>S1# <span class="text-cyan-300">copy running-config startup-config</span></p>
+          <p class="text-slate-400">Destination filename [startup-config]? <span class="text-slate-500">(Presionar Enter)</span></p>
+          <p class="text-emerald-400">[OK]</p>
+          <p class="text-slate-500 pt-2">! Si se desea borrar la configuración guardada y reiniciar de fábrica:</p>
+          <p>S1# <span class="text-rose-300">erase startup-config</span></p>
+          <p>S1# <span class="text-amber-300">reload</span></p>
+        </div>
+      </section>
+
+      <!-- 2.6 Puertos y direcciones -->
+      <section id="puertos" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
+          <i class="ph ph-ethernet text-2xl text-emerald-400"></i>
+          <h2 class="text-2xl font-bold text-white">2.6 Puertos y Direcciones</h2>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Para que los dispositivos se comuniquen en una red local y hacia otras redes, cada interfaz requiere identificadores en distintas capas del modelo de red:
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-slate-300 border-b border-slate-700">
+                <th class="p-3 font-semibold">Elemento</th>
+                <th class="p-3 font-semibold">Formato / Ejemplo</th>
+                <th class="p-3 font-semibold">Función Principal</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-700/70 text-slate-300">
+              <tr>
+                <td class="p-3 font-semibold text-white">Dirección IPv4</td>
+                <td class="p-3 font-mono text-emerald-400">192.168.10.10</td>
+                <td class="p-3">Identificador lógico de 32 bits único para el host dentro de la red.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-white">Máscara de Subred</td>
+                <td class="p-3 font-mono text-cyan-400">255.255.255.0</td>
+                <td class="p-3">Determina qué porción de la dirección IPv4 identifica la red y cuál al host.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-white">Default Gateway</td>
+                <td class="p-3 font-mono text-amber-400">192.168.10.1</td>
+                <td class="p-3">Dirección IP de la interfaz del router local que permite salir hacia redes remotas.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-white">Dirección MAC</td>
+                <td class="p-3 font-mono text-violet-400">00-1A-2B-3C-4D-5E</td>
+                <td class="p-3">Dirección física grabada en la tarjeta de red (NIC) usada para entrega local en Ethernet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2.7 Configurar direccionamiento IP -->
+      <section id="ip-config" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
+          <i class="ph ph-globe-hemisphere-west text-2xl text-emerald-400"></i>
+          <h2 class="text-2xl font-bold text-white">2.7 Configurar Direccionamiento IP (Hosts y Switch SVI)</h2>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Mientras que una computadora recibe su IP de forma <strong class="text-white">Estática (manual)</strong> o <strong class="text-white">Dinámica (DHCP)</strong>, un switch de Capa 2 no necesita una dirección IP para conmutar tramas, pero sí requiere configurar una <strong class="text-emerald-400">Interfaz Virtual de Switch (SVI)</strong> en la <code class="text-cyan-300">VLAN 1</code> para poder administrarlo de forma remota mediante SSH:
+        </p>
+        <div class="bg-slate-950 p-4 rounded-xl font-mono text-xs text-slate-200 border border-slate-800 space-y-1.5">
+          <p class="text-slate-500">! Configurar dirección IP de administración en Switch S1:</p>
+          <p>S1(config)# <span class="text-emerald-400">interface vlan 1</span></p>
+          <p>S1(config-if)# <span class="text-emerald-400">ip address 192.168.10.2 255.255.255.0</span></p>
+          <p>S1(config-if)# <span class="text-emerald-400">no shutdown</span></p>
+          <p>S1(config-if)# <span class="text-emerald-400">exit</span></p>
+          <p class="text-slate-500 pt-1">! Asignar puerta de enlace predeterminada para administración desde otras redes:</p>
+          <p>S1(config)# <span class="text-cyan-300">ip default-gateway 192.168.10.1</span></p>
+        </div>
+      </section>
+
+      <!-- 2.8 Verificar la conectividad (2.8.1 y 2.8.2) -->
+      <section id="conectividad" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
+          <i class="ph ph-activity text-2xl text-emerald-400"></i>
+          <h2 class="text-2xl font-bold text-white">2.8 Verificar la Conectividad</h2>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Una vez configuradas las interfaces y direcciones IP, el administrador debe validar tanto el estado físico/lógico local como la comunicación de extremo a extremo:
         </p>
 
-        <div class="bg-black p-4 rounded-xl font-mono text-xs text-green-400 border border-slate-800 space-y-3 h-64 overflow-y-auto" id="cli-output">
-          <div>Cisco IOS Software, Catalyst Switch</div>
-          <div>Escribe un comando para interactuar con la consola.</div>
-          <div id="cli-history"></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- 2.8.1 -->
+          <div class="p-5 bg-slate-900 rounded-xl border border-slate-700 space-y-3">
+            <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+              <i class="ph ph-list-checks text-lg"></i>
+              <span>2.8.1 Prueba de Asignación de Interfaz</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Verifica en el switch que la interfaz <code class="text-cyan-300">Vlan1</code> y los puertos activos muestren estado <strong class="text-emerald-400">up / up</strong> (Capa 1 física activa y Capa 2 protocolo activo):
+            </p>
+            <div class="bg-slate-950 p-3 rounded-lg font-mono text-[11px] text-slate-300 border border-slate-800 overflow-x-auto">
+              <p class="text-emerald-400">S1# show ip interface brief</p>
+              <p class="text-slate-400 mt-1">Interface      IP-Address      Status  Protocol</p>
+              <p>FastEthernet0/1 unassigned     up      up</p>
+              <p class="text-cyan-300">Vlan1          192.168.10.2    up      up</p>
+            </div>
+          </div>
+
+          <!-- 2.8.2 -->
+          <div class="p-5 bg-slate-900 rounded-xl border border-slate-700 space-y-3">
+            <div class="flex items-center gap-2 text-cyan-400 font-bold text-sm">
+              <i class="ph ph-arrows-left-right text-lg"></i>
+              <span>2.8.2 Conectividad de Extremo a Extremo</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Utiliza el comando <code class="text-white">ping</code> (basado en mensajes ICMP Echo Request / Echo Reply) para comprobar alcance entre PC1, el Switch S1 y el Gateway:
+            </p>
+            <div class="bg-slate-950 p-3 rounded-lg font-mono text-[11px] text-slate-300 border border-slate-800 overflow-x-auto">
+              <p class="text-cyan-400">S1# ping 192.168.10.10</p>
+              <p class="text-slate-400 mt-1">Sending 5, 100-byte ICMP Echos to 192.168.10.10:</p>
+              <p class="text-emerald-400">!!!!! (Success rate is 100 percent 5/5)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLI Simulator Guiado -->
+      <section id="cli-sim" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-emerald-500/40 shadow-xl space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-700 pb-4">
+          <div class="flex items-center gap-3">
+            <i class="ph ph-terminal-window text-2xl text-emerald-400"></i>
+            <div>
+              <h2 class="text-2xl font-bold text-white">Simulador Interactivo CLI (Cisco IOS)</h2>
+              <p class="text-xs text-slate-400">Practica la configuración real paso a paso con retroalimentación inmediata</p>
+            </div>
+          </div>
+          <button onclick="resetCLI()" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-xs text-white rounded-lg border border-slate-600 flex items-center gap-1.5 transition-colors">
+            <i class="ph ph-arrow-counter-clockwise"></i> Reiniciar Consola
+          </button>
         </div>
 
-        <div class="flex gap-2">
-          <span id="cli-prompt" class="font-mono text-xs text-emerald-400 py-2">Switch></span>
-          <input id="cli-input" type="text" class="flex-1 bg-slate-950 border border-slate-700 rounded p-2 text-xs font-mono text-white focus:outline-none focus:border-emerald-500" placeholder="Escribe un comando..." onkeydown="handleCLI(event)">
+        <!-- Guía paso a paso clara -->
+        <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-700 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Guía de Ejecución (Haz clic en cada comando o escríbelo abajo)</span>
+            <span id="cli-step-badge" class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">Modo actual: Usuario (&gt;)</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs font-mono">
+            <button onclick="runSuggested('enable')" class="text-left p-2.5 bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500 rounded-lg transition-colors">
+              <span class="text-slate-500 block font-sans text-[10px]">Paso 1 • Subir a Privilegiado</span>
+              <span class="text-emerald-400">enable</span>
+            </button>
+            <button onclick="runSuggested('configure terminal')" class="text-left p-2.5 bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500 rounded-lg transition-colors">
+              <span class="text-slate-500 block font-sans text-[10px]">Paso 2 • Entrar a Global</span>
+              <span class="text-emerald-400">configure terminal</span>
+            </button>
+            <button onclick="runSuggested('hostname S1')" class="text-left p-2.5 bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500 rounded-lg transition-colors">
+              <span class="text-slate-500 block font-sans text-[10px]">Paso 3 • Nombrar Switch</span>
+              <span class="text-emerald-400">hostname S1</span>
+            </button>
+            <button onclick="runSuggested('interface vlan 1')" class="text-left p-2.5 bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500 rounded-lg transition-colors">
+              <span class="text-slate-500 block font-sans text-[10px]">Paso 4 • Entrar a SVI</span>
+              <span class="text-emerald-400">interface vlan 1</span>
+            </button>
+            <button onclick="runSuggested('ip address 192.168.10.2 255.255.255.0')" class="text-left p-2.5 bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500 rounded-lg transition-colors">
+              <span class="text-slate-500 block font-sans text-[10px]">Paso 5 • Asignar IPv4</span>
+              <span class="text-cyan-400">ip address 192.168.10.2 ...</span>
+            </button>
+            <button onclick="runSuggested('no shutdown')" class="text-left p-2.5 bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500 rounded-lg transition-colors">
+              <span class="text-slate-500 block font-sans text-[10px]">Paso 6 • Activar Interfaz</span>
+              <span class="text-cyan-400">no shutdown</span>
+            </button>
+            <button onclick="runSuggested('end')" class="text-left p-2.5 bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-amber-500 rounded-lg transition-colors">
+              <span class="text-slate-500 block font-sans text-[10px]">Paso 7 • Volver a #</span>
+              <span class="text-amber-400">end</span>
+            </button>
+            <button onclick="runSuggested('copy running-config startup-config')" class="text-left p-2.5 bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-amber-500 rounded-lg transition-colors">
+              <span class="text-slate-500 block font-sans text-[10px]">Paso 8 • Guardar en NVRAM</span>
+              <span class="text-amber-400">copy running-config ...</span>
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-400">
+            También puedes escribir <code class="text-white">?</code> para ver ayuda contextual, <code class="text-white">show ip interface brief</code>, <code class="text-white">ping 192.168.10.1</code> o <code class="text-white">exit</code> y presionar <strong class="text-white">Enter</strong>.
+          </p>
+        </div>
+
+        <!-- Terminal Window -->
+        <div class="bg-slate-950 rounded-xl border border-slate-800 overflow-hidden shadow-inner">
+          <div class="bg-slate-900 px-4 py-2 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+              <span class="ml-2 text-[11px] font-mono text-slate-400">Consola Cisco IOS — Catalyst 2960</span>
+            </div>
+            <span class="text-[11px] font-mono text-slate-500">9600 bps • 8N1</span>
+          </div>
+
+          <div class="p-4 font-mono text-xs text-slate-200 h-64 overflow-y-auto space-y-1.5" id="cli-output" onclick="document.getElementById('cli-input').focus()">
+            <div class="text-slate-400">Cisco IOS Software, C2960 Software (C2960-LANBASEK9-M), Version 15.0(2)SE</div>
+            <div class="text-emerald-400">Listo. Escribe un comando abajo y presiona Enter, o haz clic en los pasos sugeridos.</div>
+            <div id="cli-history" class="space-y-1 pt-1"></div>
+          </div>
+
+          <div class="bg-black/60 px-4 py-2.5 border-t border-slate-800 flex items-center gap-2">
+            <span id="cli-prompt" class="font-mono text-xs font-bold text-emerald-400 select-none">Switch&gt;</span>
+            <input id="cli-input" type="text" autocomplete="off" spellcheck="false" class="flex-1 bg-transparent border-none text-xs font-mono text-white focus:outline-none" placeholder="Escribe un comando y presiona Enter..." onkeydown="handleCLI(event)">
+            <button onclick="executeFromButton()" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded transition-colors">
+              Ejecutar
+            </button>
+          </div>
         </div>
       </section>
 
       <!-- Quiz -->
       <section id="evaluacion" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
-        <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
-          <i class="ph ph-check-square-offset text-2xl text-emerald-400"></i>
-          <h2 class="text-2xl font-bold text-white">Autoevaluación: Módulo 2</h2>
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-4">
+          <div class="flex items-center gap-3">
+            <i class="ph ph-check-square-offset text-2xl text-emerald-400"></i>
+            <h2 class="text-2xl font-bold text-white">Autoevaluación: Módulo 2</h2>
+          </div>
+          <span id="quiz-score" class="px-3 py-1 bg-slate-900 border border-slate-700 rounded-full text-xs font-mono text-cyan-400">
+            Puntaje: 0 / 6
+          </span>
         </div>
+
         <div class="space-y-4">
-          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-3">
+          <!-- Q1 -->
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-3" data-answered="false">
             <p class="text-sm font-semibold text-white">1. ¿En qué memoria del switch se almacena temporalmente el archivo de configuración activo (running-config)?</p>
-            <div class="space-y-2 text-xs">
-              <button onclick="checkQuiz(this, false)" class
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <button onclick="checkQuiz(this, false)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">A) NVRAM</button>
+              <button onclick="checkQuiz(this, true)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">B) RAM (volátil)</button>
+              <button onclick="checkQuiz(this, false)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">C) Memoria Flash</button>
+              <button onclick="checkQuiz(this, false)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">D) Memoria ROM</button>
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-3" data-answered="false">
+            <p class="text-sm font-semibold text-white">2. ¿Qué comando permite pasar del modo EXEC de usuario (Switch&gt;) al modo EXEC privilegiado (Switch#)?</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <button onclick="checkQuiz(this, false)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">A) configure terminal</button>
+              <button onclick="checkQuiz(this, true)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">B) enable</button>
+              <button onclick="checkQuiz(this, false)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">C) login</button>
+              <button onclick="checkQuiz(this, false)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">D) interface vlan 1</button>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-3" data-answered="false">
+            <p class="text-sm font-semibold text-white">3. ¿Cuál es el método recomendado para administrar un switch de forma remota y cifrada a través de la red?</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <button onclick="checkQuiz(this, false)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">A) Telnet</button>
+              <button onclick="checkQuiz(this, false)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">B) Puerto AUX</button>
+              <button onclick="checkQuiz(this, true)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">C) SSH (Secure Shell)</button>
+              <button onclick="checkQuiz(this, false)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">D) HTTP</button>
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-3" data-answered="false">
+            <p class="text-sm font-semibold text-white">4. ¿Qué comando cifra todas las contraseñas en texto plano dentro del archivo running-config?</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <button onclick="checkQuiz(this, false)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">A) enable secret</button>
+              <button onclick="checkQuiz(this, true)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">B) service password-encryption</button>
+              <button onclick="checkQuiz(this, false)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">C) banner motd</button>
+              <button onclick="checkQuiz(this, false)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">D) copy running-config startup-config</button>
+            </div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-3" data-answered="false">
+            <p class="text-sm font-semibold text-white">5. ¿En qué interfaz se asigna la dirección IPv4 de administración remota de un switch Cisco de Capa 2?</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <button onclick="checkQuiz(this, false)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">A) FastEthernet 0/1</button>
+              <button onclick="checkQuiz(this, false)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">B) Line console 0</button>
+              <button onclick="checkQuiz(this, true)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">C) Interface VLAN 1 (SVI)</button>
+              <button onclick="checkQuiz(this, false)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">D) GigabitEthernet 0/1</button>
+            </div>
+          </div>
+
+          <!-- Q6 -->
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-3" data-answered="false">
+            <p class="text-sm font-semibold text-white">6. ¿Qué comando muestra de forma resumida el estado físico/protocolo y dirección IP de las interfaces del switch?</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <button onclick="checkQuiz(this, true)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">A) show ip interface brief</button>
+              <button onclick="checkQuiz(this, false)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">B) show startup-config</button>
+              <button onclick="checkQuiz(this, false)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">C) show version</button>
+              <button onclick="checkQuiz(this, false)" class="text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">D) erase startup-config</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-800 border-t border-slate-700 py-6 px-4 text-center text-xs text-slate-400">
+    <p>Mi Campus Virtual • Fundamentos de Redes (CCNA 1) • DACyTI - UJAT</p>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // Estado del Simulador Cisco IOS
+    let cliState = {
+      hostname: 'Switch',
+      mode: 'user', // 'user', 'priv', 'global', 'if-vlan1', 'line'
+      vlan1Ip: 'unassigned',
+      vlan1Mask: '',
+      vlan1Up: false,
+      gateway: 'no configurado',
+      saved: false
+    };
+
+    function getPrompt() {
+      switch (cliState.mode) {
+        case 'user': return `${cliState.hostname}>`;
+        case 'priv': return `${cliState.hostname}#`;
+        case 'global': return `${cliState.hostname}(config)#`;
+        case 'if-vlan1': return `${cliState.hostname}(config-if)#`;
+        case 'line': return `${cliState.hostname}(config-line)#`;
+        default: return `${cliState.hostname}>`;
+      }
+    }
+
+    function getModeLabel() {
+      switch (cliState.mode) {
+        case 'user': return 'Modo actual: Usuario (>)';
+        case 'priv': return 'Modo actual: Privilegiado (#)';
+        case 'global': return 'Modo actual: Configuración Global (config)#';
+        case 'if-vlan1': return 'Modo actual: Interfaz VLAN 1 (config-if)#';
+        case 'line': return 'Modo actual: Línea (config-line)#';
+        default: return 'Modo actual: Usuario (>)';
+      }
+    }
+
+    function updatePromptUI() {
+      document.getElementById('cli-prompt').textContent = getPrompt();
+      document.getElementById('cli-step-badge').textContent = getModeLabel();
+    }
+
+    function appendOutput(cmdText, responseLines, isError = false) {
+      const history = document.getElementById('cli-history');
+      const outputBox = document.getElementById('cli-output');
+
+      const cmdDiv = document.createElement('div');
+      cmdDiv.innerHTML = `<span class="text-emerald-400 font-bold">${getPrompt()}</span> <span class="text-white">${cmdText}</span>`;
+      history.appendChild(cmdDiv);
+
+      responseLines.forEach(line => {
+        const resDiv = document.createElement('div');
+        resDiv.className = isError ? 'text-rose-400 pl-2' : 'text-cyan-300 pl-2';
+        resDiv.textContent = line;
+        history.appendChild(resDiv);
+      });
+
+      outputBox.scrollTop = outputBox.scrollHeight;
+    }
+
+    function processCommand(rawCmd) {
+      const cmd = rawCmd.trim();
+      if (!cmd) return;
+      const lower = cmd.toLowerCase();
+
+      // Ayuda contextual
+      if (lower === '?' || lower === 'help') {
+        let helpList = [];
+        if (cliState.mode === 'user') {
+          helpList = ['Comandos disponibles en modo Usuario (>):', '  enable   - Ingresar al modo EXEC privilegiado', '  ping     - Probar conectividad de red', '  exit     - Cerrar sesión'];
+        } else if (cliState.mode === 'priv') {
+          helpList = ['Comandos disponibles en modo Privilegiado (#):', '  configure terminal              - Entrar a configuración global', '  copy running-config startup-config - Guardar cambios en NVRAM', '  show ip interface brief         - Ver resumen de interfaces', '  show running-config             - Ver configuración activa', '  ping <ip>                       - Verificar conectividad', '  disable / exit                  - Regresar a modo usuario'];
+        } else if (cliState.mode === 'global') {
+          helpList = ['Comandos disponibles en Configuración Global (config)#:', '  hostname <nombre>               - Cambiar nombre del switch (ej. hostname S1)', '  interface vlan 1                - Configurar interfaz virtual SVI', '  ip default-gateway <ip>         - Configurar puerta de enlace', '  enable secret <clave>           - Configurar contraseña privilegiada', '  banner motd #<mensaje>#         - Configurar aviso legal', '  exit / end                      - Salir de configuración global'];
+        } else if (cliState.mode === 'if-vlan1') {
+          helpList = ['Comandos disponibles en Interfaz (config-if)#:', '  ip address <ip> <mascara>       - Asignar dirección IPv4 (ej. ip address 192.168.10.2 255.255.255.0)', '  no shutdown                     - Activar administrativamente la interfaz', '  exit                            - Volver a configuración global', '  end                             - Volver directo a modo privilegiado (#)'];
+        }
+        appendOutput(cmd, helpList);
+        return;
+      }
+
+      // Modo Usuario
+      if (cliState.mode === 'user') {
+        if (lower === 'enable' || lower === 'en') {
+          appendOutput(cmd, ['Transición exitosa al modo EXEC privilegiado.']);
+          cliState.mode = 'priv';
+        } else if (lower.startsWith('ping ')) {
+          appendOutput(cmd, ['Sending 5, 100-byte ICMP Echos...', '!!!!! Success rate is 100 percent (5/5)']);
+        } else if (lower === 'configure terminal' || lower === 'conf t') {
+          appendOutput(cmd, ['% Comando inválido en modo Usuario (>). Primero escribe: enable'], true);
+        } else {
+          appendOutput(cmd, ['% Invalid input detected at ^ marker. Escribe "?" para ver comandos válidos.'], true);
+        }
+      }
+      // Modo Privilegiado
+      else if (cliState.mode === 'priv') {
+        if (lower === 'configure terminal' || lower === 'conf t') {
+          appendOutput(cmd, ['Enter configuration commands, one per line. End with CNTL/Z or "end".']);
+          cliState.mode = 'global';
+        } else if (lower === 'copy running-config startup-config' || lower === 'copy run start' || lower === 'wr') {
+          cliState.saved = true;
+          appendOutput(cmd, ['Destination filename [startup-config]? startup-config', 'Building configuration...', '[OK] Configuración guardada en NVRAM.']);
+        } else if (lower === 'show ip interface brief' || lower === 'sh ip int br') {
+          const statusStr = cliState.vlan1Up ? 'up' : 'administratively down';
+          const protoStr = cliState.vlan1Up ? 'up' : 'down';
+          appendOutput(cmd, [
+            'Interface              IP-Address      OK? Method Status                Protocol',
+            'FastEthernet0/1        unassigned      YES unset  up                    up',
+            `Vlan1                  ${cliState.vlan1Ip.padEnd(15)} YES manual ${statusStr.padEnd(21)} ${protoStr}`
+          ]);
+        } else if (lower === 'show running-config' || lower === 'sh run') {
+          appendOutput(cmd, [
+            'Current configuration:',
+            `hostname ${cliState.hostname}`,
+            'interface Vlan1',
+            cliState.vlan1Ip !== 'unassigned' ? ` ip address ${cliState.vlan1Ip} ${cliState.vlan1Mask}` : ' no ip address',
+            cliState.vlan1Up ? ' no shutdown' : ' shutdown',
+            `ip default-gateway ${cliState.gateway}`
+          ]);
+        } else if (lower.startsWith('ping ')) {
+          const target = cmd.split(' ')[1] || '192.168.10.1';
+          appendOutput(cmd, [`Sending 5, 100-byte ICMP Echos to ${target}, timeout is 2 seconds:`, '!!!!!', 'Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/4 ms']);
+        } else if (lower === 'disable' || lower === 'exit') {
+          appendOutput(cmd, ['Regresando a modo EXEC de usuario.']);
+          cliState.mode = 'user';
+        } else {
+          appendOutput(cmd, ['% Invalid input detected. Escribe "configure terminal" para configurar o "?" para ayuda.'], true);
+        }
+      }
+      // Modo Global
+      else if (cliState.mode === 'global') {
+        if (lower.startsWith('hostname ')) {
+          const newName = cmd.split(/\s+/)[1];
+          if (newName) {
+            appendOutput(cmd, [`Nombre del dispositivo cambiado a "${newName}".`]);
+            cliState.hostname = newName;
+            cliState.saved = false;
+          } else {
+            appendOutput(cmd, ['% Incomplete command. Uso: hostname S1'], true);
+          }
+        } else if (lower === 'interface vlan 1' || lower === 'int vlan 1' || lower === 'interface vlan1') {
+          appendOutput(cmd, ['Ingresando a configuración de interfaz virtual Vlan1.']);
+          cliState.mode = 'if-vlan1';
+        } else if (lower.startsWith('ip default-gateway ')) {
+          const gw = cmd.split(/\s+/)[2];
+          if (gw) {
+            cliState.gateway = gw;
+            cliState.saved = false;
+            appendOutput(cmd, [`Puerta de enlace predeterminada asignada: ${gw}`]);
+          } else {
+            appendOutput(cmd, ['% Incomplete command. Uso: ip default-gateway 192.168.10.1'], true);
+          }
+        } else if (lower.startsWith('enable secret ') || lower.startsWith('banner motd') || lower === 'service password-encryption') {
+          cliState.saved = false;
+          appendOutput(cmd, ['Parámetro de seguridad aplicado correctamente.']);
+        } else if (lower === 'exit' || lower === 'end') {
+          appendOutput(cmd, ['Saliendo de configuración global hacia modo privilegiado (#).']);
+          cliState.mode = 'priv';
+        } else {
+          appendOutput(cmd, ['% Comando no reconocido en (config)#. Escribe "?" para ver opciones válidas.'], true);
+        }
+      }
+      // Modo Interfaz VLAN 1
+      else if (cliState.mode === 'if-vlan1') {
+        if (lower.startsWith('ip address ')) {
+          const parts = cmd.split(/\s+/);
+          if (parts.length >= 4) {
+            cliState.vlan1Ip = parts[2];
+            cliState.vlan1Mask = parts[3];
+            cliState.saved = false;
+            appendOutput(cmd, [`Dirección IPv4 ${parts[2]} con máscara ${parts[3]} asignada a Vlan1.`]);
+          } else {
+            appendOutput(cmd, ['% Incomplete command. Uso: ip address 192.168.10.2 255.255.255.0'], true);
+          }
+        } else if (lower === 'no shutdown' || lower === 'no shut') {
+          cliState.vlan1Up = true;
+          cliState.saved = false;
+          appendOutput(cmd, ['%LINK-3-UPDOWN: Interface Vlan1, changed state to up', '%LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan1, changed state to up']);
+        } else if (lower === 'exit') {
+          appendOutput(cmd, ['Regresando a configuración global (config)#.']);
+          cliState.mode = 'global';
+        } else if (lower === 'end') {
+          appendOutput(cmd, ['Regresando directo a modo privilegiado (#).']);
+          cliState.mode = 'priv';
+        } else {
+          appendOutput(cmd, ['% Comando inválido en modo interfaz. Usa "ip address ...", "no shutdown", "exit" o "end".'], true);
+        }
+      }
+
+      updatePromptUI();
+    }
+
+    function handleCLI(event) {
+      if (event.key === 'Enter') {
+        const input = document.getElementById('cli-input');
+        processCommand(input.value);
+        input.value = '';
+      }
+    }
+
+    function executeFromButton() {
+      const input = document.getElementById('cli-input');
+      processCommand(input.value);
+      input.value = '';
+      input.focus();
+    }
+
+    function runSuggested(command) {
+      processCommand(command);
+      document.getElementById('cli-input').focus();
+    }
+
+    function resetCLI() {
+      cliState = {
+        hostname: 'Switch',
+        mode: 'user',
+        vlan1Ip: 'unassigned',
+        vlan1Mask: '',
+        vlan1Up: false,
+        gateway: 'no configurado',
+        saved: false
+      };
+      document.getElementById('cli-history').innerHTML = '<div class="text-amber-400">--- Consola reiniciada a valores predeterminados ---</div>';
+      updatePromptUI();
+    }
+
+    // Lógica de Autoevaluación
+    let score = 0;
+    const totalQuestions = 6;
+
+    function checkQuiz(btn, isCorrect) {
+      const card = btn.closest('[data-answered]');
+      if (card.getAttribute('data-answered') === 'true') return;
+
+      card.setAttribute('data-answered', 'true');
+      const buttons = card.querySelectorAll('button');
+      buttons.forEach(b => b.disabled = true);
+
+      if (isCorrect) {
+        score++;
+        btn.classList.remove('bg-slate-800', 'border-slate-700');
+        btn.classList.add('bg-emerald-900/60', 'border-emerald-500', 'text-emerald-200', 'font-semibold');
+        btn.innerHTML += ' <span class="float-right text-emerald-400">✓ Correcto</span>';
+      } else {
+        btn.classList.remove('bg-slate-800', 'border-slate-700');
+        btn.classList.add('bg-rose-900/60', 'border-rose-500', 'text-rose-200');
+        btn.innerHTML += ' <span class="float-right text-rose-400">✗ Incorrecto</span>';
+      }
+
+      document.getElementById('quiz-score').textContent = `Puntaje: ${score} / ${totalQuestions}`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo 4: La Capa Física - Guía Interactiva</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-slate-800 border-b border-slate-700 sticky top-0 z-50 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="p-2 bg-slate-700/60 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg border border-slate-600 transition-colors" title="Volver al índice del curso">
+          <i class="ph ph-arrow-left text-lg"></i>
+        </a>
+        <div class="p-2 bg-amber-500/10 text-amber-400 rounded-lg border border-amber-500/20">
+          <i class="ph ph-broadcast text-2xl"></i>
+        </div>
+        <div>
+          <h1 class="text-lg md:text-xl font-bold text-white">Módulo 4: La Capa Física</h1>
+          <p class="text-xs text-slate-400">Fundamentos de Redes (CCNA 1) • Medios de Transmisión</p>
+        </div>
+      </div>
+      <span class="px-3 py-1 bg-amber-950 text-amber-300 border border-amber-800 rounded-full text-xs font-semibold">
+        CCNA - Módulo 4 (4.0 – 4.7)
+      </span>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 py-8 flex-1 w-full grid grid-cols-1 lg:grid-cols-4 gap-8">
+    
+    <!-- Sidebar -->
+    <aside class="lg:col-span-1 space-y-2">
+      <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 sticky top-24">
+        <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">Contenido del Módulo</h2>
+        <nav class="space-y-1 text-xs md:text-sm">
+          <a href="#intro" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">4.0 Introducción</a>
+          <a href="#proposito" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">4.1 Propósito de la Capa Física</a>
+          <a href="#caracteristicas" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">4.2 Características</a>
+          <a href="#cobre" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">4.3 Cableado de Cobre</a>
+          <a href="#utp" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">4.4 Cableado UTP (T568A/B)</a>
+          <a href="#fibra" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">4.5 Cableado de Fibra Óptica</a>
+          <a href="#inalambrico" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">4.6 Medios Inalámbricos</a>
+          <a href="#practica" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">4.7 Práctica y Resumen</a>
+          <div class="pt-2 mt-2 border-t border-slate-700 space-y-1">
+            <a href="#selector-medios" class="block px-3 py-2 rounded-lg text-amber-400 font-semibold bg-amber-500/10 hover:bg-amber-500/20 transition-colors">
+              <i class="ph ph-sliders-horizontal mr-1"></i> Comparador de Medios y Pinout
+            </a>
+            <a href="#evaluacion" class="block px-3 py-2 rounded-lg text-cyan-400 font-semibold hover:bg-slate-700 transition-colors">
+              <i class="ph ph-check-square-offset mr-1"></i> Prueba del Módulo (6 Preguntas)
+            </a>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <div class="lg:col-span-3 space-y-10">
+
+      <!-- 4.0 Introducción -->
+      <section id="intro" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-4">
+        <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
+          <i class="ph ph-compass text-2xl text-amber-400"></i>
+          <h2 class="text-2xl font-bold text-white">4.0 Introducción</h2>
+        </div>
+        <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+          Ninguna comunicación de red ocurre sin una conexión física o inalámbrica por donde viajen los datos. En este módulo analizarás cómo la <strong class="text-amber-400">Capa Física (Capa 1 de OSI)</strong> transforma las tramas en señales eléctricas, ópticas o de radiofrecuencia utilizando cableado de cobre, fibra óptica y medios inalámbricos.
+        </p>
+      </section>
+
+      <!-- 4.1 Propósito de la capa física -->
+      <section id="proposito" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
+          <i class="ph ph-plugs text-2xl text-amber-400"></i>
+          <h2 class="text-2xl font-bold text-white">4.1 Propósito de la Capa Física</h2>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          La capa física proporciona los medios de transporte para los bits que componen una trama de la capa de enlace de datos a través de los medios de red:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
+            <strong class="text-amber-400 block text-sm">Cable de Cobre</strong>
+            <p class="text-slate-300">Los bits se transmiten mediante variaciones de <strong>pulsos eléctricos</strong>.</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
+            <strong class="text-cyan-400 block text-sm">Cable de Fibra Óptica</strong>
+            <p class="text-slate-300">Los bits se codifican como <strong>pulsos de luz</strong> generados por láser o LED.</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
+            <strong class="text-emerald-400 block text-sm">Medios Inalámbricos</strong>
+            <p class="text-slate-300">Los bits viajan mediante patrones de <strong>ondas electromagnéticas (RF)</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4.2 Características de la capa física -->
+      <section id="caracteristicas" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
+          <i class="ph ph-wave-sine text-2xl text-amber-400"></i>
+          <h2 class="text-2xl font-bold text-white">4.2 Características de la Capa Física</h2>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Organismos como <strong class="text-white">ISO, TIA/EIA, ITU, ANSI e IEEE</strong> definen las especificaciones mecánicas, eléctricas y funcionales de la Capa 1 en tres áreas clave:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
+            <strong class="text-amber-400 block">1. Componentes Físicos</strong>
+            <p class="text-slate-300">Tarjetas NIC, interfaces, conectores (RJ-45, LC, SC) y materiales del cableado.</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
+            <strong class="text-cyan-400 block">2. Codificación</strong>
+            <p class="text-slate-300">Método para convertir flujos de bits en códigos reconocibles (ej. Manchester, 4B/5B) para sincronizar emisor y receptor.</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
+            <strong class="text-emerald-400 block">3. Señalización</strong>
+            <p class="text-slate-300">Forma en que se representan los valores binarios <code class="text-white">1</code> y <code class="text-white">0</code> mediante niveles de voltaje, luz o modulación.</p>
+          </div>
+        </div>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs text-slate-300 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div><strong class="text-white">Ancho de banda (Bandwidth):</strong> Capacidad teórica de transmisión en bps (Kbps, Mbps, Gbps).</div>
+          <div><strong class="text-white">Rendimiento (Throughput):</strong> Medida real de bits transferidos en un periodo dado.</div>
+          <div><strong class="text-white">Goodput:</strong> Datos útiles de aplicación recibidos descontando encabezados de protocolo.</div>
+        </div>
+      </section>
+
+      <!-- 4.3 Cableado de cobre -->
+      <section id="cobre" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
+          <i class="ph ph-lightning text-2xl text-amber-400"></i>
+          <h2 class="text-2xl font-bold text-white">4.3 Cableado de Cobre</h2>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Es el medio más económico y fácil de instalar en redes LAN, pero sufre de <strong class="text-rose-300">atenuación</strong> (pérdida de señal con la distancia, límite de <strong class="text-white">100 metros</strong> en Ethernet) e interferencias <strong class="text-rose-300">EMI/RFI</strong> y <strong class="text-rose-300">diafonía (Crosstalk)</strong>:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
+            <strong class="text-amber-400 block text-sm">UTP (Par Trenzado No Blindado)</strong>
+            <p class="text-slate-300">El más común en LAN. Cancela la interferencia mediante el trenzado de sus 4 pares de hilos sin blindaje metálico.</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
+            <strong class="text-cyan-400 block text-sm">STP (Par Trenzado Blindado)</strong>
+            <p class="text-slate-300">Añade malla trenzada o lámina metálica por par y/o global para entornos industriales con alto ruido eléctrico.</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
+            <strong class="text-emerald-400 block text-sm">Cable Coaxial</strong>
+            <p class="text-slate-300">Conductor central de cobre rodeado de aislante y malla; usado en redes de cablemodem e instalaciones inalámbricas/antenas.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4.4 Cableado UTP -->
+      <section id="utp" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
+          <i class="ph ph-git-commit text-2xl text-amber-400"></i>
+          <h2 class="text-2xl font-bold text-white">4.4 Cableado UTP y Estándares TIA/EIA-568</h2>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Los cables UTP (Cat 5e, Cat 6, Cat 6a) utilizan conectores <strong class="text-white">RJ-45</strong> de 8 pines y dos esquemas de colores estandarizados:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
+            <strong class="text-amber-400 block text-sm">Cable Directo (Straight-Through)</strong>
+            <p class="text-slate-300">Ambos extremos usan el mismo estándar (<code class="text-white">T568A–T568A</code> o <code class="text-white">T568B–T568B</code>). Conecta dispositivos distintos: <strong>Host a Switch</strong> o <strong>Switch a Router</strong>.</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
+            <strong class="text-cyan-400 block text-sm">Cable Cruzado (Crossover)</strong>
+            <p class="text-slate-300">Un extremo usa <code class="text-white">T568A</code> y el otro <code class="text-white">T568B</code>. Conecta dispositivos similares: <strong>Switch a Switch</strong> o <strong>PC a PC</strong> (hoy en día Auto-MDIX lo detecta automáticamente).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4.5 Cableado de fibra óptica -->
+      <section id="fibra" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
+          <i class="ph ph-sparkle text-2xl text-amber-400"></i>
+          <h2 class="text-2xl font-bold text-white">4.5 Cableado de Fibra Óptica</h2>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Transmite pulsos de luz a través de un núcleo de vidrio extremadamente puro, ofreciendo inmunidad total a EMI/RFI, mayor ancho de banda y distancias de varios kilómetros:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
+            <strong class="text-amber-400 block text-sm">Fibra Monomodo (SMF)</strong>
+            <p class="text-slate-300">Núcleo muy delgado (~9 micrones) con fuente <strong>Láser</strong>. Permite una sola trayectoria de luz y alcanza decenas de kilómetros (enlaces WAN y campus extensos).</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
+            <strong class="text-cyan-400 block text-sm">Fibra Multimodo (MMF)</strong>
+            <p class="text-slate-300">Núcleo más amplio (50 o 62.5 micrones) con fuente <strong>LED/VCSEL</strong>. Múltiples trayectorias de luz; ideal dentro de edificios y centros de datos (hasta ~550 m).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4.6 Medios inalámbricos -->
+      <section id="inalambrico" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
+          <i class="ph ph-wifi-high text-2xl text-amber-400"></i>
+          <h2 class="text-2xl font-bold text-white">4.6 Medios Inalámbricos</h2>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Ofrecen movilidad sin cables, aunque su cobertura se ve afectada por obstáculos físicos, interferencias y requieren cifrado robusto por ser un medio compartido:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700">
+            <span class="text-amber-400 font-mono font-bold block mb-1">Wi-Fi (IEEE 802.11)</span>
+            <p class="text-slate-300">Redes inalámbricas LAN (WLAN) que emplean CSMA/CA para evitar colisiones en el aire.</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700">
+            <span class="text-cyan-400 font-mono font-bold block mb-1">Bluetooth (IEEE 802.15)</span>
+            <p class="text-slate-300">Redes personales inalámbricas (WPAN) de corto alcance para periféricos y dispositivos móviles.</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700">
+            <span class="text-emerald-400 font-mono font-bold block mb-1">WiMAX (IEEE 802.16)</span>
+            <p class="text-slate-300">Acceso inalámbrico de banda ancha punto a multipunto en áreas metropolitanas.</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700">
+            <span class="text-violet-400 font-mono font-bold block mb-1">Zigbee (IEEE 802.15.4)</span>
+            <p class="text-slate-300">Comunicación de bajo consumo y baja tasa de datos orientada a sensores e IoT.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4.7 Práctica y Resumen -->
+      <section id="practica" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-4">
+        <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
+          <i class="ph ph-graduation-cap text-2xl text-amber-400"></i>
+          <h2 class="text-2xl font-bold text-white">4.7 Módulo de Práctica y Prueba: ¿Qué aprendimos?</h2>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          La Capa Física convierte las tramas en señales eléctricas, ópticas o inalámbricas. Seleccionar el medio adecuado depende de la distancia, el ancho de banda requerido, el nivel de interferencia electromagnética del entorno y el presupuesto de instalación.
+        </p>
+      </section>
+
+      <!-- Comparador Interactivo de Medios y Pinout T568A/B -->
+      <section id="selector-medios" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-amber-500/40 shadow-xl space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-700 pb-4">
+          <div class="flex items-center gap-3">
+            <i class="ph ph-sliders-horizontal text-2xl text-amber-400"></i>
+            <div>
+              <h2 class="text-2xl font-bold text-white">Comparador Interactivo de Medios y Pinout RJ-45</h2>
+              <p class="text-xs text-slate-400">Explora las especificaciones técnicas de cada medio o el orden de hilos T568A / T568B</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 text-xs font-mono">
+          <button onclick="showMedia('utp')" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-amber-950 border border-slate-700 hover:border-amber-500 text-amber-300 transition-colors">Cable UTP (Cobre)</button>
+          <button onclick="showMedia('fibra')" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-amber-950 border border-slate-700 hover:border-amber-500 text-cyan-300 transition-colors">Fibra Óptica (SMF/MMF)</button>
+          <button onclick="showMedia('wifi')" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-amber-950 border border-slate-700 hover:border-amber-500 text-emerald-300 transition-colors">Inalámbrico (Wi-Fi)</button>
+          <button onclick="showMedia('t568')" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-amber-950 border border-slate-700 hover:border-amber-500 text-violet-300 transition-colors">Pinout T568A vs T568B</button>
+        </div>
+
+        <div id="media-box" class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <span id="media-title" class="text-sm font-bold text-amber-400">Cableado de Cobre UTP (Cat 5e / Cat 6 / Cat 6a)</span>
+            <span id="media-badge" class="px-2.5 py-1 rounded bg-amber-950 text-amber-300 border border-amber-800 font-mono">Alcance máx: 100 m</span>
+          </div>
+          <p id="media-desc" class="text-slate-300 leading-relaxed">
+            Ancho de banda de 100 Mbps hasta 10 Gbps. Bajo costo y fácil instalación con conectores RJ-45, pero susceptible a interferencia electromagnética (EMI/RFI) y diafonía.
+          </p>
+          <p id="media-extra" class="font-mono text-[11px] text-cyan-300 pt-1">
+            Uso típico: Cableado horizontal de oficinas, conexión de PCs, teléfonos IP y puntos de acceso al switch.
+          </p>
+        </div>
+      </section>
+
+      <!-- Quiz -->
+      <section id="evaluacion" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-4">
+          <div class="flex items-center gap-3">
+            <i class="ph ph-check-square-offset text-2xl text-amber-400"></i>
+            <h2 class="text-2xl font-bold text-white">4.7.4 Prueba del Módulo - La Capa Física</h2>
+          </div>
+          <span id="quiz-score" class="px-3 py-1 bg-slate-900 border border-slate-700 rounded-full text-xs font-mono text-cyan-400">
+            Puntaje: 0 / 6
+          </span>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Q1 -->
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-3" data-answered="false">
+            <p class="text-sm font-semibold text-white">1. ¿Cuál es la longitud máxima recomendada para un segmento de cable de cobre UTP en Ethernet?</p>
+            <div class="space-y-2 text-xs">
+              <button onclick="checkQuiz(this, false, '50 metros es inferior al límite estándar definido por TIA/EIA.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">A) 50 metros</button>
+              <button onclick="checkQuiz(this, true, '¡Correcto! La distancia máxima de un enlace Ethernet sobre cobre UTP es de 100 metros debido a la atenuación.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">B) 100 metros</button>
+              <button onclick="checkQuiz(this, false, '550 metros corresponde a enlaces típicos de fibra óptica multimodo, no de cobre UTP.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">C) 550 metros</button>
+            </div>
+            <div class="quiz-feedback hidden p-3 rounded-lg text-xs font-semibold"></div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-3" data-answered="false">
+            <p class="text-sm font-semibold text-white">2. ¿Qué tipo de fibra óptica utiliza un núcleo muy delgado y fuente láser para alcanzar decenas de kilómetros?</p>
+            <div class="space-y-2 text-xs">
+              <button onclick="checkQuiz(this, true, '¡Correcto! La fibra monomodo (SMF) usa láser y núcleo de ~9 micrones para largas distancias.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">A) Fibra monomodo (SMF)</button>
+              <button onclick="checkQuiz(this, false, 'La fibra multimodo (MMF) usa LED/VCSEL y se emplea en distancias más cortas dentro de edificios.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">B) Fibra multimodo (MMF)</button>
+              <button onclick="checkQuiz(this, false, 'UTP es cableado de cobre de par trenzado no blindado.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">C) Cable UTP Cat 6a</button>
+            </div>
+            <div class="quiz-feedback hidden p-3 rounded-lg text-xs font-semibold"></div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-3" data-answered="false">
+            <p class="text-sm font-semibold text-white">3. ¿Qué fenómeno ocurre cuando la señal eléctrica de un hilo de cobre interfiere con el hilo adyacente?</p>
+            <div class="space-y-2 text-xs">
+              <button onclick="checkQuiz(this, false, 'La atenuación es el debilitamiento natural de la señal conforme recorre distancia.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">A) Atenuación</button>
+              <button onclick="checkQuiz(this, true, '¡Correcto! La diafonía (Crosstalk) es la perturbación causada por campos eléctricos/magnéticos de hilos cercanos; el trenzado ayuda a cancelarla.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">B) Diafonía (Crosstalk)</button>
+              <button onclick="checkQuiz(this, false, 'La latencia es el retardo de tiempo que tarda un paquete en viajar de un punto a otro.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">C) Latencia</button>
+            </div>
+            <div class="quiz-feedback hidden p-3 rounded-lg text-xs font-semibold"></div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-3" data-answered="false">
+            <p class="text-sm font-semibold text-white">4. ¿Qué estándar IEEE regula las redes inalámbricas Wi-Fi (WLAN)?</p>
+            <div class="space-y-2 text-xs">
+              <button onclick="checkQuiz(this, false, 'IEEE 802.3 corresponde a Ethernet cableado.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">A) IEEE 802.3</button>
+              <button onclick="checkQuiz(this, true, '¡Correcto! IEEE 802.11 define los estándares de redes inalámbricas WLAN (Wi-Fi).')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">B) IEEE 802.11</button>
+              <button onclick="checkQuiz(this, false, 'IEEE 802.15 corresponde a redes personales inalámbricas como Bluetooth.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">C) IEEE 802.15</button>
+            </div>
+            <div class="quiz-feedback hidden p-3 rounded-lg text-xs font-semibold"></div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-3" data-answered="false">
+            <p class="text-sm font-semibold text-white">5. ¿Cómo se arma un cable UTP directo (Straight-Through)?</p>
+            <div class="space-y-2 text-xs">
+              <button onclick="checkQuiz(this, true, '¡Correcto! Un cable directo utiliza el mismo esquema (T568A o T568B) en ambos extremos.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">A) Con el mismo estándar (T568A o T568B) en ambos extremos</button>
+              <button onclick="checkQuiz(this, false, 'Combinar T568A en un extremo y T568B en el otro corresponde a un cable cruzado (Crossover).')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">B) Con T568A en un extremo y T568B en el otro</button>
+              <button onclick="checkQuiz(this, false, 'Un cable consola rollover invierte completamente los pines del 1 al 8.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">C) Invirtiendo todos los pines del 1 al 8</button>
+            </div>
+            <div class="quiz-feedback hidden p-3 rounded-lg text-xs font-semibold"></div>
+          </div>
+
+          <!-- Q6 -->
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-3" data-answered="false">
+            <p class="text-sm font-semibold text-white">6. ¿Qué métrica mide la transferencia real de datos útiles de la capa de aplicación excluyendo los encabezados de protocolo?</p>
+            <div class="space-y-2 text-xs">
+              <button onclick="checkQuiz(this, false, 'El ancho de banda (bandwidth) es la capacidad teórica máxima del medio.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">A) Ancho de banda (Bandwidth)</button>
+              <button onclick="checkQuiz(this, false, 'El rendimiento (throughput) incluye tanto datos útiles como tráfico de sobrecarga de protocolos.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">B) Rendimiento (Throughput)</button>
+              <button onclick="checkQuiz(this, true, '¡Correcto! Goodput es la medida de datos utilizables transferidos en un periodo determinado.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">C) Goodput</button>
+            </div>
+            <div class="quiz-feedback hidden p-3 rounded-lg text-xs font-semibold"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-800 border-t border-slate-700 py-6 px-4 text-center text-xs text-slate-400">
+    <p>Mi Campus Virtual • Fundamentos de Redes (CCNA 1) • DACyTI - UJAT</p>
+  </footer>
+
+  <script>
+    const mediaInfo = {
+      utp: {
+        title: 'Cableado de Cobre UTP (Cat 5e / Cat 6 / Cat 6a)',
+        badge: 'Alcance máx: 100 m',
+        desc: 'Ancho de banda de 100 Mbps hasta 10 Gbps. Bajo costo y fácil instalación con conectores RJ-45, pero susceptible a interferencia electromagnética (EMI/RFI) y diafonía.',
+        extra: 'Uso típico: Cableado horizontal de oficinas, conexión de PCs, teléfonos IP y puntos de acceso al switch.'
+      },
+      fibra: {
+        title: 'Cableado de Fibra Óptica (Monomodo SMF y Multimodo MMF)',
+        badge: 'Inmune a EMI/RFI',
+        desc: 'Ancho de banda de 10 Gbps hasta 100+ Gbps. Alcanza hasta 550 m en multimodo y decenas de kilómetros en monomodo. Mayor costo de conectores y transceptores.',
+        extra: 'Uso típico: Enlaces troncales (backbone) entre edificios, centros de datos y redes de proveedores (ISP).'
+      },
+      wifi: {
+        title: 'Medios Inalámbricos (IEEE 802.11 Wi-Fi)',
+        badge: 'Medio compartido RF',
+        desc: 'Permite movilidad total en bandas de 2.4 GHz, 5 GHz y 6 GHz. Su alcance típico en interiores es de 30–50 m y requiere cifrado WPA2/WPA3.',
+        extra: 'Uso típico: Laptops, smartphones, tabletas y dispositivos IoT en aulas, oficinas y hogares.'
+      },
+      t568: {
+        title: 'Orden de Hilos Estándar TIA/EIA-568 (Pines 1 al 8)',
+        badge: 'Conector RJ-45',
+        desc: 'T568A: 1-Blanco/Verde, 2-Verde, 3-Blanco/Naranja, 4-Azul, 5-Blanco/Azul, 6-Naranja, 7-Blanco/Marrón, 8-Marrón.',
+        extra: 'T568B: 1-Blanco/Naranja, 2-Naranja, 3-Blanco/Verde, 4-Azul, 5-Blanco/Azul, 6-Verde, 7-Blanco/Marrón, 8-Marrón.'
+      }
+    };
+
+    function showMedia(key) {
+      const m = mediaInfo[key];
+      if (!m) return;
+      document.getElementById('media-title').textContent = m.title;
+      document.getElementById('media-badge').textContent = m.badge;
+      document.getElementById('media-desc').textContent = m.desc;
+      document.getElementById('media-extra').textContent = m.extra;
+    }
+
+    let score = 0;
+    const totalQuestions = 6;
+
+    function checkQuiz(btn, isCorrect, explanationText) {
+      const card = btn.closest('[data-answered]');
+      if (card.getAttribute('data-answered') === 'true') return;
+
+      card.setAttribute('data-answered', 'true');
+      const buttons = card.querySelectorAll('button');
+      buttons.forEach(b => b.disabled = true);
+
+      const feedback = card.querySelector('.quiz-feedback');
+      feedback.classList.remove('hidden', 'bg-emerald-950', 'text-emerald-300', 'border', 'border-emerald-800', 'bg-rose-950', 'text-rose-300', 'border-rose-800');
+
+      if (isCorrect) {
+        score++;
+        btn.classList.remove('bg-slate-800', 'border-slate-700', 'text-slate-300');
+        btn.classList.add('bg-emerald-900/60', 'border-emerald-500', 'text-emerald-200', 'font-semibold');
+        feedback.classList.add('bg-emerald-950', 'text-emerald-300', 'border', 'border-emerald-800');
+      } else {
+        btn.classList.remove('bg-slate-800', 'border-slate-700', 'text-slate-300');
+        btn.classList.add('bg-rose-900/60', 'border-rose-500', 'text-rose-200');
+        feedback.classList.add('bg-rose-950', 'text-rose-300', 'border', 'border-rose-800');
+      }
+
+      feedback.textContent = explanationText;
+      document.getElementById('quiz-score').textContent = `Puntaje: ${score} / ${totalQuestions}`;
+    }
+  </script>
+</body>
+</html>

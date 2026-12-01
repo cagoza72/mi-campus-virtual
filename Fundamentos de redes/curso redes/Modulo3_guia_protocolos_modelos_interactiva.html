@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="es">
+modulo3_html = """<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,8 +7,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
     body { font-family: 'Inter', sans-serif; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
   </style>
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
@@ -17,16 +18,19 @@
   <header class="bg-slate-800 border-b border-slate-700 sticky top-0 z-50 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
       <div class="flex items-center gap-3">
+        <a href="index.html" class="p-2 bg-slate-700/60 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg border border-slate-600 transition-colors" title="Volver al índice del curso">
+          <i class="ph ph-arrow-left text-lg"></i>
+        </a>
         <div class="p-2 bg-teal-500/10 text-teal-400 rounded-lg border border-teal-500/20">
           <i class="ph ph-stack text-2xl"></i>
         </div>
         <div>
-          <h1 class="text-xl font-bold text-white">Módulo 3: Protocolos y Modelos</h1>
-          <p class="text-xs text-slate-400">Fundamentos de Redes • Modelos OSI y TCP/IP</p>
+          <h1 class="text-lg md:text-xl font-bold text-white">Módulo 3: Protocolos y Modelos</h1>
+          <p class="text-xs text-slate-400">Fundamentos de Redes (CCNA 1) • Modelos OSI y TCP/IP</p>
         </div>
       </div>
       <span class="px-3 py-1 bg-teal-950 text-teal-300 border border-teal-800 rounded-full text-xs font-semibold">
-        CCNA - Módulo 3
+        CCNA - Módulo 3 (3.0 – 3.8)
       </span>
     </div>
   </header>
@@ -37,129 +41,373 @@
     <!-- Sidebar -->
     <aside class="lg:col-span-1 space-y-2">
       <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 sticky top-24">
-        <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">Contenido</h2>
-        <nav class="space-y-1 text-sm">
-          <a href="#reglas" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">3.1 Reglas de Comunicación</a>
-          <a href="#protocolos" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">3.2 y 3.3 Protocolos y Suites</a>
-          <a href="#estandares" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">3.4 Organizaciones Estándares</a>
-          <a href="#modelos" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">3.5 Modelos OSI y TCP/IP</a>
-          <a href="#encapsulamiento" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">3.6 Encapsulamiento y PDU</a>
-          <a href="#evaluacion" class="block px-3 py-2 rounded-lg text-teal-400 font-medium hover:bg-slate-700 transition-colors">Autoevaluación</a>
+        <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">Contenido del Módulo</h2>
+        <nav class="space-y-1 text-xs md:text-sm">
+          <a href="#intro" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">3.0 Introducción</a>
+          <a href="#reglas" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">3.1 Las Reglas</a>
+          <a href="#protocolos" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">3.2 Protocolos</a>
+          <a href="#suites" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">3.3 Suites de Protocolos</a>
+          <a href="#estandares" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">3.4 Organizaciones Estándares</a>
+          <a href="#modelos" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">3.5 Modelos de Referencia</a>
+          <a href="#encapsulamiento" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">3.6 Encapsulamiento de Datos</a>
+          <a href="#acceso-datos" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">3.7 Acceso a los Datos</a>
+          <a href="#practica" class="block px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">3.8 Práctica y Cierre</a>
+          <div class="pt-2 mt-2 border-t border-slate-700 space-y-1">
+            <a href="#actividad-pdu" class="block px-3 py-2 rounded-lg text-teal-400 font-semibold bg-teal-500/10 hover:bg-teal-500/20 transition-colors">
+              <i class="ph ph-sliders-horizontal mr-1"></i> Simulador PDU y Capas
+            </a>
+            <a href="#evaluacion" class="block px-3 py-2 rounded-lg text-cyan-400 font-semibold hover:bg-slate-700 transition-colors">
+              <i class="ph ph-check-square-offset mr-1"></i> Módulo Quiz (6 Preguntas)
+            </a>
+          </div>
         </nav>
       </div>
     </aside>
 
     <!-- Content -->
-    <div class="lg:col-span-3 space-y-12">
+    <div class="lg:col-span-3 space-y-10">
 
-      <!-- Section 3.1 -->
+      <!-- 3.0 Introducción -->
+      <section id="intro" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-4">
+        <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
+          <i class="ph ph-compass text-2xl text-teal-400"></i>
+          <h2 class="text-2xl font-bold text-white">3.0 Introducción</h2>
+        </div>
+        <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+          Para que millones de dispositivos interconectados comprendan lo que envían y reciben, las redes dependen de <strong class="text-teal-400">protocolos</strong> acordados y de <strong class="text-white">modelos de referencia</strong> que organizan el trabajo en capas. Este módulo cubre desde las reglas básicas de comunicación hasta el encapsulamiento de datos y el direccionamiento en los distintos niveles de la red.
+        </p>
+      </section>
+
+      <!-- 3.1 Las reglas -->
       <section id="reglas" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
         <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
           <i class="ph ph-chats-teardrop text-2xl text-teal-400"></i>
           <h2 class="text-2xl font-bold text-white">3.1 Las Reglas de la Comunicación</h2>
         </div>
-        <p class="text-slate-300 leading-relaxed">
-          Toda comunicación digital requiere reglas o protocolos que definen la codificación, formato del mensaje, tamaño, sincronización y opciones de entrega (Unicast, Multicast, Broadcast).
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Toda comunicación requiere un emisor, un receptor y un medio acordado. Los protocolos establecen reglas precisas sobre cómo se intercambian los mensajes:
         </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
+            <strong class="text-teal-400 block text-sm">Codificación, Formato y Tamaño</strong>
+            <p class="text-slate-300">Convierten la información en señales/bits compatibles, estructuran encabezados y dividen mensajes largos en unidades de tamaño adecuado (segmentación).</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
+            <strong class="text-cyan-400 block text-sm">Sincronización, Control de Flujo y Timeout</strong>
+            <p class="text-slate-300">Regulan el ritmo de envío para no saturar al receptor, definen tiempos de espera ante pérdidas y gestionan acuses de recibo.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 bg-slate-950 rounded-xl border border-slate-800">
+            <span class="text-emerald-400 font-bold block">Unicast (Uno a uno)</span>
+            <span class="text-slate-400">Comunicación directa entre un origen y un destino específico.</span>
+          </div>
+          <div class="p-3 bg-slate-950 rounded-xl border border-slate-800">
+            <span class="text-cyan-400 font-bold block">Multicast (Uno a un grupo)</span>
+            <span class="text-slate-400">Envío simultáneo a un subconjunto de hosts suscritos a un grupo.</span>
+          </div>
+          <div class="p-3 bg-slate-950 rounded-xl border border-slate-800">
+            <span class="text-amber-400 font-bold block">Broadcast (Uno a todos)</span>
+            <span class="text-slate-400">Mensaje dirigido a todos los dispositivos dentro de la red local.</span>
+          </div>
+        </div>
       </section>
 
-      <!-- Section 3.2 & 3.3 -->
+      <!-- 3.2 Protocolos -->
       <section id="protocolos" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
         <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
-          <i class="ph ph-cpu text-2xl text-teal-400"></i>
-          <h2 class="text-2xl font-bold text-white">3.2 y 3.3 Protocolos y la Suite TCP/IP</h2>
+          <i class="ph ph-file-code text-2xl text-teal-400"></i>
+          <h2 class="text-2xl font-bold text-white">3.2 Protocolos</h2>
         </div>
-        <p class="text-slate-300 leading-relaxed">
-          Los protocolos de red interactúan entre sí para asegurar que los datos viajen correctamente. La suite estándar de Internet es **TCP/IP**, dividida en 4 capas: Aplicación, Transporte, Internet y Acceso a la Red.
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Un <strong class="text-teal-400">protocolo de red</strong> es un conjunto de reglas o instrucciones que gobiernan la forma en que los mensajes viajan por la red. Cada protocolo cumple funciones específicas en su nivel:
         </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700">
+            <span class="text-teal-400 font-mono font-bold block mb-1">HTTP / HTTPS</span>
+            <p class="text-slate-300">Solicitudes y entregas de contenido web entre navegador y servidor (HTTPS añade cifrado TLS).</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700">
+            <span class="text-cyan-400 font-mono font-bold block mb-1">TCP / UDP</span>
+            <p class="text-slate-300">TCP ofrece entrega confiable y ordenada; UDP prioriza baja latencia sin establecimiento de sesión.</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700">
+            <span class="text-emerald-400 font-mono font-bold block mb-1">IPv4 / IPv6</span>
+            <p class="text-slate-300">Encamina paquetes desde el host origen hasta el host destino final a través de redes interconectadas.</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700">
+            <span class="text-amber-400 font-mono font-bold block mb-1">Ethernet</span>
+            <p class="text-slate-300">Regula el intercambio de tramas y direcciones MAC sobre enlaces físicos de red de área local (LAN).</p>
+          </div>
+        </div>
       </section>
 
-      <!-- Section 3.4 -->
+      <!-- 3.3 Suites de protocolos -->
+      <section id="suites" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
+          <i class="ph ph-cpu text-2xl text-teal-400"></i>
+          <h2 class="text-2xl font-bold text-white">3.3 Suites de Protocolos</h2>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Una <strong class="text-white">suite de protocolos</strong> es un grupo de protocolos interrelacionados necesarios para realizar funciones de comunicación en red. La suite estándar de Internet es <strong class="text-teal-400">TCP/IP</strong>, mantenida por el IETF, que opera en cuatro capas: <strong class="text-white">Aplicación</strong>, <strong class="text-white">Transporte</strong>, <strong class="text-white">Internet</strong> y <strong class="text-white">Acceso a la Red</strong>.
+        </p>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs text-slate-300 space-y-1">
+          <p><strong class="text-teal-400">Interoperabilidad en acción:</strong> Cuando abres una página web, <code class="text-cyan-300">HTTP/HTTPS</code> formatea la petición, <code class="text-cyan-300">TCP</code> segmenta y garantiza la entrega, <code class="text-cyan-300">IP</code> enruta los paquetes y <code class="text-cyan-300">Ethernet/Wi-Fi</code> transporta las tramas por el medio local.</p>
+        </div>
+      </section>
+
+      <!-- 3.4 Organizaciones estándares -->
       <section id="estandares" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
         <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
           <i class="ph ph-globe text-2xl text-teal-400"></i>
           <h2 class="text-2xl font-bold text-white">3.4 Organizaciones de Estándares</h2>
         </div>
-        <p class="text-slate-300 leading-relaxed">
-          Organismos abiertos aseguran que los equipos de diferentes marcas operen sin problemas:
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Los estándares abiertos garantizan la interoperabilidad entre fabricantes, evitan monopolios tecnológicos y permiten la evolución de las redes:
         </p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
           <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
-            <strong class="text-teal-400 block">IETF</strong>
-            <span class="text-slate-400">Estándares de internet y arquitectura TCP/IP (RFCs).</span>
+            <strong class="text-teal-400 block text-sm">IETF</strong>
+            <span class="text-slate-300 block">Internet Engineering Task Force. Desarrolla y publica estándares de internet mediante documentos <strong>RFC</strong> (Request for Comments).</span>
           </div>
           <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
-            <strong class="text-teal-400 block">IEEE</strong>
-            <span class="text-slate-400">Estándares de redes LAN, Ethernet (802.3) y Wi-Fi (802.11).</span>
+            <strong class="text-cyan-400 block text-sm">IEEE</strong>
+            <span class="text-slate-300 block">Institute of Electrical and Electronics Engineers. Define estándares de capa física y enlace como <strong>802.3</strong> (Ethernet) y <strong>802.11</strong> (WLAN).</span>
           </div>
           <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
-            <strong class="text-teal-400 block">ISO / ITU-T</strong>
-            <span class="text-slate-400">Estándares globales de telecomunicaciones y modelo OSI.</span>
+            <strong class="text-emerald-400 block text-sm">ISO / ITU-T / IANA / ICANN</strong>
+            <span class="text-slate-300 block">ISO creó el modelo de referencia OSI; ITU-T regula telecomunicaciones; IANA e ICANN coordinan direcciones IP y nombres de dominio.</span>
           </div>
         </div>
       </section>
 
-      <!-- Section 3.5 -->
+      <!-- 3.5 Modelos de referencia -->
       <section id="modelos" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
         <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
           <i class="ph ph-squares-four text-2xl text-teal-400"></i>
-          <h2 class="text-2xl font-bold text-white">3.5 Comparación de Modelos: OSI vs. TCP/IP</h2>
+          <h2 class="text-2xl font-bold text-white">3.5 Modelos de Referencia: OSI vs. TCP/IP</h2>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
-          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-2">
-            <h3 class="text-teal-400 font-bold text-sm">Modelo OSI (7 Capas)</h3>
-            <ul class="space-y-1 text-slate-300">
-              <li>7. Aplicación</li>
-              <li>6. Presentación</li>
-              <li>5. Sesión</li>
-              <li>4. Transporte</li>
-              <li>3. Red</li>
-              <li>2. Enlace de Datos</li>
-              <li>1. Física</li>
-            </ul>
-          </div>
-          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-2">
-            <h3 class="text-teal-400 font-bold text-sm">Modelo TCP/IP (4 Capas)</h3>
-            <ul class="space-y-1 text-slate-300">
-              <li>4. Aplicación (Agrupa 5, 6 y 7 de OSI)</li>
-              <li>3. Transporte</li>
-              <li>2. Internet</li>
-              <li>1. Acceso a la Red</li>
-            </ul>
-          </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Los modelos de red ayudan a visualizar cómo interactúan los protocolos y a aislar fallas. El <strong class="text-white">modelo OSI</strong> divide la comunicación en 7 capas conceptuales, mientras que el <strong class="text-teal-400">modelo TCP/IP</strong> agrupa las funciones prácticas en 4 capas:
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-slate-300 border-b border-slate-700">
+                <th class="p-3 font-semibold">Modelo OSI (7 Capas)</th>
+                <th class="p-3 font-semibold">Modelo TCP/IP (4 Capas)</th>
+                <th class="p-3 font-semibold">Función Clave</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-700/70 text-slate-300 font-mono">
+              <tr>
+                <td class="p-3 text-teal-300">7. Aplicación<br>6. Presentación<br>5. Sesión</td>
+                <td class="p-3 text-cyan-300 font-bold">Aplicación</td>
+                <td class="p-3 font-sans">Interfaz de red con aplicaciones, representación de datos y control de diálogos.</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-teal-300">4. Transporte</td>
+                <td class="p-3 text-cyan-300 font-bold">Transporte</td>
+                <td class="p-3 font-sans">Segmentación, reensamblaje, puertos y control de flujo/confiabilidad (TCP/UDP).</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-teal-300">3. Red</td>
+                <td class="p-3 text-cyan-300 font-bold">Internet</td>
+                <td class="p-3 font-sans">Direccionamiento lógico (IPv4/IPv6) y enrutamiento entre redes.</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-teal-300">2. Enlace de Datos<br>1. Física</td>
+                <td class="p-3 text-cyan-300 font-bold">Acceso a la Red</td>
+                <td class="p-3 font-sans">Direcciones MAC, tramas, control de acceso al medio y transmisión física en bits.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
-      <!-- Section 3.6 -->
+      <!-- 3.6 Encapsulamiento de datos -->
       <section id="encapsulamiento" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
         <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
           <i class="ph ph-package text-2xl text-teal-400"></i>
-          <h2 class="text-2xl font-bold text-white">3.6 Encapsulamiento y Unidades de Datos (PDU)</h2>
+          <h2 class="text-2xl font-bold text-white">3.6 Encapsulamiento de Datos (PDU)</h2>
         </div>
-        <p class="text-slate-300 leading-relaxed">
-          Cada capa agrega su propio encabezado conforme los datos descienden en el equipo emisor:
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Conforme los datos bajan por la pila de protocolos en el host emisor, cada capa agrega su encabezado (y en Enlace de Datos, también un tráiler). En cada etapa, la unidad de información recibe el nombre de <strong class="text-teal-400">PDU (Protocol Data Unit)</strong>; al llegar al receptor ocurre el <strong class="text-white">desencapsulamiento</strong> en sentido inverso:
         </p>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-center text-xs font-mono">
-          <div class="p-3 bg-slate-900 rounded-lg border border-slate-700"><span class="text-teal-400 block font-bold">Capa 4</span>Segmento / Datagrama</div>
-          <div class="p-3 bg-slate-900 rounded-lg border border-slate-700"><span class="text-teal-400 block font-bold">Capa 3</span>Paquete IP</div>
-          <div class="p-3 bg-slate-900 rounded-lg border border-slate-700"><span class="text-teal-400 block font-bold">Capa 2</span>Trama Ethernet</div>
-          <div class="p-3 bg-slate-900 rounded-lg border border-slate-700"><span class="text-teal-400 block font-bold">Capa 1</span>Bits (Señales)</div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs font-mono">
+          <div class="p-3 bg-slate-900 rounded-xl border border-slate-700">
+            <span class="text-slate-400 block text-[10px] font-sans">Capas 5–7</span>
+            <span class="text-teal-400 font-bold block mt-0.5">Datos</span>
+            <span class="text-slate-400 text-[10px] font-sans">Mensaje de aplicación</span>
+          </div>
+          <div class="p-3 bg-slate-900 rounded-xl border border-slate-700">
+            <span class="text-slate-400 block text-[10px] font-sans">Capa 4</span>
+            <span class="text-cyan-400 font-bold block mt-0.5">Segmento</span>
+            <span class="text-slate-400 text-[10px] font-sans">(Datagrama en UDP)</span>
+          </div>
+          <div class="p-3 bg-slate-900 rounded-xl border border-slate-700">
+            <span class="text-slate-400 block text-[10px] font-sans">Capa 3</span>
+            <span class="text-emerald-400 font-bold block mt-0.5">Paquete</span>
+            <span class="text-slate-400 text-[10px] font-sans">Encabezado IP</span>
+          </div>
+          <div class="p-3 bg-slate-900 rounded-xl border border-slate-700">
+            <span class="text-slate-400 block text-[10px] font-sans">Capa 2</span>
+            <span class="text-amber-400 font-bold block mt-0.5">Trama</span>
+            <span class="text-slate-400 text-[10px] font-sans">Encabezado + Tráiler</span>
+          </div>
+          <div class="p-3 bg-slate-900 rounded-xl border border-slate-700 col-span-2 sm:col-span-1">
+            <span class="text-slate-400 block text-[10px] font-sans">Capa 1</span>
+            <span class="text-violet-400 font-bold block mt-0.5">Bits</span>
+            <span class="text-slate-400 text-[10px] font-sans">Señales eléctricas/ópticas/RF</span>
+          </div>
         </div>
       </section>
 
-      <!-- Quiz -->
-      <section id="evaluacion" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
+      <!-- 3.7 Acceso a los datos -->
+      <section id="acceso-datos" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
         <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
-          <i class="ph ph-check-square-offset text-2xl text-teal-400"></i>
-          <h2 class="text-2xl font-bold text-white">Autoevaluación: Módulo 3</h2>
+          <i class="ph ph-arrows-split text-2xl text-teal-400"></i>
+          <h2 class="text-2xl font-bold text-white">3.7 Acceso a los Datos (Direcciones Locales y Remotas)</h2>
         </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Cuando un paquete viaja de una PC en una red local hacia un servidor remoto atravesando routers, las direcciones de <strong class="text-teal-400">Capa 3 (IP)</strong> permanecen con el origen y destino final, mientras que las direcciones de <strong class="text-amber-400">Capa 2 (MAC)</strong> cambian en cada enlace saltando de dispositivo a dispositivo:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
+            <span class="text-teal-400 font-bold block">Puertos (Capa 4 - Transporte)</span>
+            <p class="text-slate-300">Identifican la conversación o aplicación específica (ej. puerto 443 para HTTPS o 53 para DNS).</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
+            <span class="text-emerald-400 font-bold block">IP Origen y Destino (Capa 3 - Red)</span>
+            <p class="text-slate-300">Indican el host emisor original y el host receptor final, incluso si están en redes distintas.</p>
+          </div>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-1">
+            <span class="text-amber-400 font-bold block">MAC Origen y Destino (Capa 2 - Enlace)</span>
+            <p class="text-slate-300">En la red local, la MAC destino inicial es la del <strong>Default Gateway</strong> (router) si el destino está en otra red; cada router reescribe la trama en el siguiente salto.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.8 Práctica del Módulo y Cierre -->
+      <section id="practica" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-4">
+        <div class="flex items-center gap-3 border-b border-slate-700 pb-4">
+          <i class="ph ph-graduation-cap text-2xl text-teal-400"></i>
+          <h2 class="text-2xl font-bold text-white">3.8 Práctica del Módulo: ¿Qué aprendimos?</h2>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Ya conoces cómo los protocolos estandarizados y los modelos OSI/TCP/IP permiten que los mensajes se segmenten, encapsulen como <strong class="text-white">Datos → Segmento → Paquete → Trama → Bits</strong> y alcancen su destino mediante direcciones lógicas (IP) y físicas (MAC). Pon a prueba estos conceptos con el simulador interactivo y el cuestionario del módulo.
+        </p>
+      </section>
+
+      <!-- Actividad Interactiva PDU y Capas -->
+      <section id="actividad-pdu" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-teal-500/40 shadow-xl space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-700 pb-4">
+          <div class="flex items-center gap-3">
+            <i class="ph ph-sliders-horizontal text-2xl text-teal-400"></i>
+            <div>
+              <h2 class="text-2xl font-bold text-white">Actividad Práctica: Inspector de Encapsulamiento y PDU</h2>
+              <p class="text-xs text-slate-400">Selecciona una capa OSI para inspeccionar su PDU, función y direcciones involucradas</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 text-xs font-mono">
+          <button onclick="inspectLayer('app')" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-teal-950 border border-slate-700 hover:border-teal-500 text-teal-300 transition-colors">Capas 5–7 (Aplicación)</button>
+          <button onclick="inspectLayer('transport')" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-teal-950 border border-slate-700 hover:border-teal-500 text-cyan-300 transition-colors">Capa 4 (Transporte)</button>
+          <button onclick="inspectLayer('network')" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-teal-950 border border-slate-700 hover:border-teal-500 text-emerald-300 transition-colors">Capa 3 (Red / Internet)</button>
+          <button onclick="inspectLayer('datalink')" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-teal-950 border border-slate-700 hover:border-teal-500 text-amber-300 transition-colors">Capa 2 (Enlace de Datos)</button>
+          <button onclick="inspectLayer('physical')" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-teal-950 border border-slate-700 hover:border-teal-500 text-violet-300 transition-colors">Capa 1 (Física)</button>
+        </div>
+
+        <div id="pdu-inspector-box" class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <span id="pdu-layer-title" class="text-sm font-bold text-teal-400">Capa 3 — Red (Modelo OSI) / Internet (TCP/IP)</span>
+            <span id="pdu-name-badge" class="px-2.5 py-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 font-mono">PDU: Paquete</span>
+          </div>
+          <p id="pdu-desc" class="text-slate-300 leading-relaxed">
+            Agrega el encabezado IP con la dirección IP de origen y la dirección IP de destino final para encaminar el paquete a través de diferentes redes mediante routers.
+          </p>
+          <p id="pdu-example" class="font-mono text-[11px] text-cyan-300 pt-1">
+            Ejemplo: [Encabezado IP: Src 192.168.10.10 -> Dst 172.16.1.50 | Segmento TCP]
+          </p>
+        </div>
+      </section>
+
+      <!-- Módulo Quiz -->
+      <section id="evaluacion" class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-4">
+          <div class="flex items-center gap-3">
+            <i class="ph ph-check-square-offset text-2xl text-teal-400"></i>
+            <h2 class="text-2xl font-bold text-white">3.8.2 Módulo Quiz - Protocolos y Modelos</h2>
+          </div>
+          <span id="quiz-score" class="px-3 py-1 bg-slate-900 border border-slate-700 rounded-full text-xs font-mono text-cyan-400">
+            Puntaje: 0 / 6
+          </span>
+        </div>
+
         <div class="space-y-4">
-          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-3">
+          <!-- Q1 -->
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-3" data-answered="false">
             <p class="text-sm font-semibold text-white">1. ¿Cómo se denomina a la PDU en la Capa 3 (Red) del modelo OSI?</p>
             <div class="space-y-2 text-xs">
-              <button onclick="checkQuiz(this, false)" class="w-full text-left p-3 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-300 transition-colors">A) Segmento</button>
-              <button onclick="checkQuiz(this, true)" class="w-full text-left p-3 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-300 transition-colors">B) Paquete</button>
-              <button onclick="checkQuiz(this, false)" class="w-full text-left p-3 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-300 transition-colors">C) Trama</button>
+              <button onclick="checkQuiz(this, false, 'La PDU de la Capa 4 (Transporte) es el Segmento o Datagrama.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">A) Segmento</button>
+              <button onclick="checkQuiz(this, true, '¡Correcto! La PDU de la Capa 3 (Red) se denomina Paquete.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">B) Paquete</button>
+              <button onclick="checkQuiz(this, false, 'La PDU de la Capa 2 (Enlace de Datos) es la Trama.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">C) Trama</button>
+            </div>
+            <div class="quiz-feedback hidden p-3 rounded-lg text-xs font-semibold"></div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-3" data-answered="false">
+            <p class="text-sm font-semibold text-white">2. ¿Qué tipo de transmisión envía un mensaje desde un origen hacia un grupo específico de hosts?</p>
+            <div class="space-y-2 text-xs">
+              <button onclick="checkQuiz(this, false, 'Unicast es comunicación uno a uno entre un origen y un destino.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">A) Unicast</button>
+              <button onclick="checkQuiz(this, true, '¡Correcto! Multicast envía datos desde un origen a un grupo seleccionado de dispositivos.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">B) Multicast</button>
+              <button onclick="checkQuiz(this, false, 'Broadcast envía datos desde un origen hacia todos los hosts de la red local.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">C) Broadcast</button>
+            </div>
+            <div class="quiz-feedback hidden p-3 rounded-lg text-xs font-semibold"></div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-3" data-answered="false">
+            <p class="text-sm font-semibold text-white">3. ¿Qué organización desarrolla y publica estándares de Internet conocidos como RFC?</p>
+            <div class="space-y-2 text-xs">
+              <button onclick="checkQuiz(this, true, '¡Correcto! El IETF (Internet Engineering Task Force) publica los estándares de Internet mediante RFC.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">A) IETF</button>
+              <button onclick="checkQuiz(this, false, 'El IEEE es conocido principalmente por estándares LAN como 802.3 (Ethernet) y 802.11 (Wi-Fi).')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">B) IEEE</button>
+              <button onclick="checkQuiz(this, false, 'La TIA/EIA define estándares de cableado estructurado para telecomunicaciones.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">C) TIA/EIA</button>
+            </div>
+            <div class="quiz-feedback hidden p-3 rounded-lg text-xs font-semibold"></div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-3" data-answered="false">
+            <p class="text-sm font-semibold text-white">4. ¿Qué capas del modelo OSI agrupa la capa de Aplicación del modelo TCP/IP?</p>
+            <div class="space-y-2 text-xs">
+              <button onclick="checkQuiz(this, false, 'Las capas 1 y 2 corresponden a Acceso a la Red en TCP/IP.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">A) Capas 1 y 2 (Física y Enlace de Datos)</button>
+              <button onclick="checkQuiz(this, false, 'La capa 3 (Red) equivale a la capa de Internet en TCP/IP.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">B) Capas 3 y 4 (Red y Transporte)</button>
+              <button onclick="checkQuiz(this, true, '¡Correcto! TCP/IP agrupa las capas 5 (Sesión), 6 (Presentación) y 7 (Aplicación) de OSI en su capa de Aplicación.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">C) Capas 5, 6 y 7 (Sesión, Presentación y Aplicación)</button>
+            </div>
+            <div class="quiz-feedback hidden p-3 rounded-lg text-xs font-semibold"></div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-3" data-answered="false">
+            <p class="text-sm font-semibold text-white">5. En una comunicación hacia otra red, ¿a qué dirección MAC se dirige inicialmente la trama Ethernet enviada por el host origen?</p>
+            <div class="space-y-2 text-xs">
+              <button onclick="checkQuiz(this, false, 'La dirección MAC del servidor remoto no es alcanzable directamente en una trama Ethernet local sin pasar por el router.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">A) A la dirección MAC del servidor remoto</button>
+              <button onclick="checkQuiz(this, true, '¡Correcto! La trama Ethernet se envía a la dirección MAC del Default Gateway (router) para que enrute el paquete hacia la red remota.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">B) A la dirección MAC del Default Gateway (router)</button>
+              <button onclick="checkQuiz(this, false, 'El envío a una red remota específica no usa broadcast para alcanzar el destino final.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">C) A la dirección de broadcast FF-FF-FF-FF-FF-FF</button>
+            </div>
+            <div class="quiz-feedback hidden p-3 rounded-lg text-xs font-semibold"></div>
+          </div>
+
+          <!-- Q6 -->
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-700 space-y-3" data-answered="false">
+            <p class="text-sm font-semibold text-white">6. ¿Qué ocurre durante el encapsulamiento cuando un mensaje baja de la Capa 3 (Red) a la Capa 2 (Enlace de Datos)?</p>
+            <div class="space-y-2 text-xs">
+              <button onclick="checkQuiz(this, true, '¡Correcto! El paquete se encapsula dentro de una trama agregando encabezado y tráiler de Capa 2.')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">A) El paquete se encapsula en una trama con encabezado y tráiler</button>
+              <button onclick="checkQuiz(this, false, 'La segmentación ocurre al bajar desde la capa superior hacia la Capa 4 (Transporte).')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">B) Se eliminan las direcciones IP de origen y destino</button>
+              <button onclick="checkQuiz(this, false, 'La conversión a señales físicas (bits) ocurre en la Capa 1 (Física).')" class="w-full text-left p-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-slate-300 transition-colors">C) Se transforma directamente en pulsos de luz o voltaje</button>
             </div>
             <div class="quiz-feedback hidden p-3 rounded-lg text-xs font-semibold"></div>
           </div>
@@ -169,18 +417,88 @@
     </div>
   </main>
 
+  <!-- Footer -->
+  <footer class="bg-slate-800 border-t border-slate-700 py-6 px-4 text-center text-xs text-slate-400">
+    <p>Mi Campus Virtual • Fundamentos de Redes (CCNA 1) • DACyTI - UJAT</p>
+  </footer>
+
   <script>
-    function checkQuiz(btn, isCorrect) {
-      const feedback = btn.parentElement.nextElementSibling;
-      feedback.classList.remove('hidden', 'bg-emerald-950', 'text-emerald-300', 'bg-rose-950', 'text-rose-300');
-      if (isCorrect) {
-        feedback.classList.add('bg-emerald-950', 'text-emerald-300');
-        feedback.innerText = '¡Correcto! La PDU de la Capa 3 (Red) se denomina Paquete.';
-      } else {
-        feedback.classList.add('bg-rose-950', 'text-rose-300');
-        feedback.innerText = 'Incorrecto. Inténtalo de nuevo.';
+    const layerData = {
+      app: {
+        title: 'Capas 5–7 — Sesión, Presentación y Aplicación (OSI) / Aplicación (TCP/IP)',
+        badge: 'PDU: Datos',
+        desc: 'Representa los datos para el usuario, gestiona el formato/cifrado y permite que aplicaciones como HTTP, DNS, SMTP o SSH intercambien información.',
+        example: 'Ejemplo: [Petición GET /index.html HTTP/1.1]'
+      },
+      transport: {
+        title: 'Capa 4 — Transporte (OSI y TCP/IP)',
+        badge: 'PDU: Segmento / Datagrama',
+        desc: 'Divide los datos en segmentos (TCP) o datagramas (UDP) y asigna puertos de origen y destino para identificar las conversaciones entre aplicaciones.',
+        example: 'Ejemplo: [Encabezado TCP: Puerto Origen 51234 -> Puerto Destino 443 | Datos]'
+      },
+      network: {
+        title: 'Capa 3 — Red (OSI) / Internet (TCP/IP)',
+        badge: 'PDU: Paquete',
+        desc: 'Agrega el encabezado IP con la dirección IP de origen y la dirección IP de destino final para encaminar el paquete a través de diferentes redes mediante routers.',
+        example: 'Ejemplo: [Encabezado IP: Src 192.168.10.10 -> Dst 172.16.1.50 | Segmento TCP]'
+      },
+      datalink: {
+        title: 'Capa 2 — Enlace de Datos (OSI) / Acceso a la Red (TCP/IP)',
+        badge: 'PDU: Trama',
+        desc: 'Encapsula el paquete en una trama añadiendo direcciones MAC de origen y destino para el salto local, más un tráiler (FCS) para detección de errores.',
+        example: 'Ejemplo: [Encabezado MAC: Src AABB.CC00.0100 -> Dst 0011.22AA.BB01 | Paquete IP | FCS]'
+      },
+      physical: {
+        title: 'Capa 1 — Física (OSI) / Acceso a la Red (TCP/IP)',
+        badge: 'PDU: Bits',
+        desc: 'Codifica y transmite la trama bit a bit como señales eléctricas en cable de cobre, pulsos ópticos en fibra o señales de radiofrecuencia en Wi-Fi.',
+        example: 'Ejemplo: [10110010 11010101 00111010 ...]'
       }
+    };
+
+    function inspectLayer(key) {
+      const info = layerData[key];
+      if (!info) return;
+      document.getElementById('pdu-layer-title').textContent = info.title;
+      document.getElementById('pdu-name-badge').textContent = info.badge;
+      document.getElementById('pdu-desc').textContent = info.desc;
+      document.getElementById('pdu-example').textContent = info.example;
+    }
+
+    let score = 0;
+    const totalQuestions = 6;
+
+    function checkQuiz(btn, isCorrect, explanationText) {
+      const card = btn.closest('[data-answered]');
+      if (card.getAttribute('data-answered') === 'true') return;
+
+      card.setAttribute('data-answered', 'true');
+      const buttons = card.querySelectorAll('button');
+      buttons.forEach(b => b.disabled = true);
+
+      const feedback = card.querySelector('.quiz-feedback');
+      feedback.classList.remove('hidden', 'bg-emerald-950', 'text-emerald-300', 'border', 'border-emerald-800', 'bg-rose-950', 'text-rose-300', 'border-rose-800');
+
+      if (isCorrect) {
+        score++;
+        btn.classList.remove('bg-slate-800', 'border-slate-700', 'text-slate-300');
+        btn.classList.add('bg-emerald-900/60', 'border-emerald-500', 'text-emerald-200', 'font-semibold');
+        feedback.classList.add('bg-emerald-950', 'text-emerald-300', 'border', 'border-emerald-800');
+      } else {
+        btn.classList.remove('bg-slate-800', 'border-slate-700', 'text-slate-300');
+        btn.classList.add('bg-rose-900/60', 'border-rose-500', 'text-rose-200');
+        feedback.classList.add('bg-rose-950', 'text-rose-300', 'border', 'border-rose-800');
+      }
+
+      feedback.textContent = explanationText;
+      document.getElementById('quiz-score').textContent = `Puntaje: ${score} / ${totalQuestions}`;
     }
   </script>
 </body>
 </html>
+"""
+
+with open("Modulo3_guia_protocolos_modelos_interactiva.html", "w", encoding="utf-8") as f:
+    f.write(modulo3_html)
+
+print("Módulo 3 generado nuevamente.")
